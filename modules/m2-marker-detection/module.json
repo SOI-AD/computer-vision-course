@@ -1,0 +1,42 @@
+{
+  "id": "m2-marker-detection",
+  "title": "Object detection and classification",
+  "order": 2,
+  "difficulty": "beginner",
+  "skills": [
+    "find-features",
+    "segment-marker"
+  ],
+  "prerequisites": [
+    "m1-image-formation"
+  ],
+  "description": "The robot must distinguish the docking marker from reflections on the floor.",
+  "estimated_minutes": 540,
+  "xp_reward": 100,
+  "learning_objectives": [
+    "Score candidate stripe boundaries",
+    "Compare masks and reject reflections"
+  ],
+  "levels": [
+    {
+      "activity": "m2-patch",
+      "primary_skill": "find-features",
+      "practice_rating": 850,
+      "story": { "title": "Which patch is the dock?", "scenario": "The robot must distinguish the docking marker from reflections on the floor.", "context": "Each frame gains a binary mask and a marker bounding box or a missing marker warning.", "task": "Choose a patch that distinguishes the marker from glare." },
+      "learn": "learn/01-patch.md"
+    },
+    { "activity": "m2-jump", "primary_skill": "find-features", "practice_rating": 950, "learn": "learn/02-jump.md" },
+    { "activity": "m2-edge", "primary_skill": "find-features", "practice_rating": 1050, "learn": "learn/03-edge.md" },
+    { "activity": "m2-mask", "primary_skill": "segment-marker", "practice_rating": 1050, "learn": "learn/04-mask.md" },
+    { "activity": "m2-line", "primary_skill": "find-features", "practice_rating": 1150, "learn": "learn/05-line.md" },
+    { "activity": "m2-shape", "primary_skill": "segment-marker", "practice_rating": 1250, "learn": "learn/06-shape.md" },
+    { "activity": "m2-box", "primary_skill": "find-features", "practice_rating": 1300, "learn": "learn/07-box.md" },
+    { "activity": "m2-energy", "primary_skill": "segment-marker", "practice_rating": 1350, "learn": "learn/08-energy.md" },
+    { "activity": "m2-glare", "primary_skill": "segment-marker", "practice_rating": 1550 },
+    { "activity": "m2-stripe", "primary_skill": "find-features", "practice_rating": 1650 }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": { "minimum_assessment_score": 60, "required_activities": [ "m2-edge", "m2-line", "m2-shape", "m2-box", "m2-energy", "m2-glare", "m2-stripe" ] }
+}

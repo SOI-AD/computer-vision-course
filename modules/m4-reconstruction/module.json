@@ -1,0 +1,47 @@
+{
+  "id": "m4-reconstruction",
+  "title": "3D reconstruction",
+  "order": 4,
+  "difficulty": "intermediate",
+  "skills": [
+    "recover-depth",
+    "build-model"
+  ],
+  "prerequisites": [
+    "m3-motion"
+  ],
+  "description": "The robotics team needs a 3D map of the dock to spot a raised obstacle in front of it.",
+  "estimated_minutes": 540,
+  "xp_reward": 100,
+  "learning_objectives": [
+    "Convert reliable stereo disparities to metric distances",
+    "Compare point, surface and volume models for missing observations"
+  ],
+  "levels": [
+    {
+      "activity": "m4-cue",
+      "primary_skill": "recover-depth",
+      "practice_rating": 950,
+      "story": {
+        "title": "Can the robot reach the dock?",
+        "scenario": "The robotics team needs a 3D map of the dock to spot a raised obstacle in front of it.",
+        "context": "The report lists visible 3D points in metres, unknown samples and the nearest measured obstacle ahead of the dock.",
+        "task": "Choose a depth cue that survives a moving shadow."
+      },
+      "learn": "learn/01-cue.md"
+    },
+    { "activity": "m4-range", "primary_skill": "recover-depth", "practice_rating": 1050, "learn": "learn/02-range.md" },
+    { "activity": "m4-depth", "primary_skill": "recover-depth", "practice_rating": 1150, "learn": "learn/03-depth.md" },
+    { "activity": "m4-voxel", "primary_skill": "build-model", "practice_rating": 1150, "learn": "learn/04-voxel.md" },
+    { "activity": "m4-units", "primary_skill": "recover-depth", "practice_rating": 1250, "learn": "learn/05-units.md" },
+    { "activity": "m4-cloud", "primary_skill": "build-model", "practice_rating": 1350, "learn": "learn/06-cloud.md" },
+    { "activity": "m4-map", "primary_skill": "recover-depth", "practice_rating": 1400, "learn": "learn/07-map.md" },
+    { "activity": "m4-holes", "primary_skill": "build-model", "practice_rating": 1450 },
+    { "activity": "m4-clearance", "primary_skill": "build-model", "practice_rating": 1650, "learn": "learn/07-clearance.md" },
+    { "activity": "m4-reliable", "primary_skill": "recover-depth", "practice_rating": 1750 }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": { "minimum_assessment_score": 60, "required_activities": [ "m4-depth", "m4-units", "m4-cloud", "m4-map", "m4-holes", "m4-clearance", "m4-reliable" ] }
+}

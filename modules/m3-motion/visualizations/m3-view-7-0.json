@@ -1,0 +1,7 @@
+{
+  "question": "A floor arrow shifts −4 and a cart shifts −1. What is the signed residual?",
+  "options": [
+    { "id": "a", "text": "−5", "why": "That adds the two shifts." },
+    { "id": "b", "text": "3", "why": "Subtract the negative floor shift.", "correct": true }
+  ]
+}

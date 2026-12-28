@@ -1,0 +1,47 @@
+{
+  "id": "m3-motion",
+  "title": "Feature-based alignment and motion estimation",
+  "order": 3,
+  "difficulty": "intermediate",
+  "skills": [
+    "align-views",
+    "estimate-motion"
+  ],
+  "prerequisites": [
+    "m2-marker-detection"
+  ],
+  "description": "The robot turns toward the dock while a cart crosses the camera view.",
+  "estimated_minutes": 540,
+  "xp_reward": 100,
+  "learning_objectives": [
+    "Estimate a transformation from reliable marker matches",
+    "Separate background and cart motion using displacement errors"
+  ],
+  "levels": [
+    {
+      "activity": "m3-anchor",
+      "primary_skill": "align-views",
+      "practice_rating": 900,
+      "story": {
+        "title": "A moving floor?",
+        "scenario": "The robot turns toward the dock while a cart crosses the camera view.",
+        "context": "The robot sees the floor slide across its photos. Use the floor to work out whether the cart moved too.",
+        "task": "Choose two details to line up photos from the left camera."
+      },
+      "learn": "learn/01-anchor.md"
+    },
+    { "activity": "m3-offset", "primary_skill": "align-views", "practice_rating": 1000, "learn": "learn/02-offset.md" },
+    { "activity": "m3-disparity", "primary_skill": "align-views", "practice_rating": 1100, "learn": "learn/03-disparity.md" },
+    { "activity": "m3-flow", "primary_skill": "estimate-motion", "practice_rating": 1100, "learn": "learn/04-flow.md" },
+    { "activity": "m3-direction", "primary_skill": "align-views", "practice_rating": 1200, "learn": "learn/05-direction.md" },
+    { "activity": "m3-layers", "primary_skill": "estimate-motion", "practice_rating": 1300, "learn": "learn/06-layers.md" },
+    { "activity": "m3-tracks", "primary_skill": "align-views", "practice_rating": 1350, "learn": "learn/07-tracks.md" },
+    { "activity": "m3-time", "primary_skill": "estimate-motion", "practice_rating": 1400 },
+    { "activity": "m3-cart", "primary_skill": "estimate-motion", "practice_rating": 1600 },
+    { "activity": "m3-register", "primary_skill": "align-views", "practice_rating": 1700 }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": { "minimum_assessment_score": 60, "required_activities": [ "m3-disparity", "m3-direction", "m3-layers", "m3-tracks", "m3-time", "m3-cart", "m3-register" ] }
+}

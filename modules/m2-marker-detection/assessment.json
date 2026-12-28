@@ -1,0 +1,18 @@
+{
+  "id": "m2-checkpoint",
+  "title": "Object detection and classification checkpoint",
+  "description": "Find seams and classify defects in scans of woven cloth.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 26,
+  "shuffle_questions": true,
+  "questions": [
+    { "activity_id": "m2-check-seam", "points": 10, "required": false },
+    { "activity_id": "m2-check-thread", "points": 10, "required": false },
+    { "activity_id": "m2-check-merge", "points": 10, "required": false },
+    { "activity_id": "m2-check-loop", "points": 10, "required": false },
+    { "activity_id": "m2-check-stitch", "points": 20, "required": true },
+    { "activity_id": "m2-check-support", "points": 20, "required": true },
+    { "activity_id": "m2-check-defect", "points": 20, "required": true }
+  ]
+}

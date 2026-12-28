@@ -1,0 +1,514 @@
+[
+  {
+    "id": "m1-exposure",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Vanishing detail",
+    "prompt": "The camera stores brightness from 0 to 255. Two stripes give readings of 271 and 300. Why do both look white in the saved picture?",
+    "hints": [
+      "What number represents white?",
+      "Compare both readings with the largest value the camera can save."
+    ],
+    "explanation": "The camera saves 255 for both stripes. Clipping removes the brightness gap.",
+    "options": [
+      { "id": "a", "text": "Both move one column right.", "explanation": "Moving a stripe keeps its brightness." },
+      { "id": "b", "text": "Both lose ten brightness units.", "explanation": "Subtracting 10 leaves a gap of 29 before clipping." },
+      { "id": "c", "text": "Both readings exceed the camera limit.", "explanation": "Each becomes 255." }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "m1-corner",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Move one corner",
+    "prompt": "A corner starts in column x and row y. What two numbers does Python print after the move?",
+    "hints": [
+      "Write down the starting column and row.",
+      "Work out the new column first. Python prints the new row second."
+    ],
+    "explanation": "Moving left gives column 7 - 3 = 4. Moving down gives row 4 + 2 = 6. Python prints 4 6.",
+    "language": "python",
+    "code": "x, y = 7, 4\nprint(x - 3, y + 2)",
+    "expected_output": "4 6"
+  },
+  {
+    "id": "m1-gain",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Amplify a sample",
+    "prompt": "Finish `gain(value, factor)`. Multiply the pixel brightness by the factor. Return the result if it fits, or 255 if it is too bright. Both inputs are whole numbers at least 0.",
+    "hints": [
+      "Try doubling 100 and then doubling 130.",
+      "Compare the product with 255 before returning it."
+    ],
+    "explanation": "Doubling 130 gives 260, so the saved value is 255. A product of exactly 255 already fits.",
+    "language": "python",
+    "starter_code": "def gain(value, factor):\n    scaled = value * factor\n    # Check the brightness limit here.\n    return scaled\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = gain(30,3)\nassert got == 90, \"gain(30,3) expected 90, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = gain(85,3)\nassert got == 255, \"gain(85,3) expected 255, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = gain(150,2)\nassert got == 255, \"gain(150,2) expected 255, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m1-weights",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "A flat stripe",
+    "prompt": "Pixels a, b and c have the same brightness. What whole number should you divide by so that v keeps that brightness?",
+    "hints": [
+      "Try setting a, b and c to 1.",
+      "Count the copies in 4*b. Include a and c too."
+    ],
+    "explanation": "The weights add up to 1 + 4 + 1 = 6. Dividing by 6 keeps a row of ones at 1.",
+    "template": "v = (a + 4*b + c) / {{term}}",
+    "blanks": [
+      { "id": "term", "accepted": [ "6" ], "case_sensitive": true, "explanation": "The weights add up to 1 + 4 + 1 = 6. Dividing by 6 keeps a row of ones at 1." }
+    ]
+  },
+  {
+    "id": "m1-axes",
+    "type": "debugging",
+    "version": 1,
+    "title": "Crossed axes",
+    "prompt": "Fix `pixel(grid, x, y)` so it returns the brightness at column x and row y. Both start at 0. The current code can ask for a row that does not exist.",
+    "hints": [
+      "In a picture with one row and four columns, which row can you open?",
+      "The first pair of brackets selects a row. Which input gives the row number?"
+    ],
+    "explanation": "The grid holds rows, so grid[y] opens row y. Then [x] picks the column within it.",
+    "language": "python",
+    "starter_code": "def pixel(grid, x, y):\n    return grid[x][y]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = pixel([[1,2],[3,4]],1,0)\nassert got == 2, \"pixel([[1,2],[3,4]],1,0) expected 2, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = pixel([[8]],0,0)\nassert got == 8, \"pixel([[8]],0,0) expected 8, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = pixel([[5,6,7]],2,0)\nassert got == 7, \"pixel([[5,6,7]],2,0) expected 7, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m1-median",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Clean the scan",
+    "prompt": "Finish `clean(row)`. Take three neighbouring pixels at a time, moving one place right each time. Append the median of each group to the result list. Return an empty list if there are fewer than three pixels.",
+    "hints": [
+      "Five pixels give three windows starting at positions 0, 1 and 2.",
+      "Use sorted(window) to make a sorted copy. The middle item has index 1."
+    ],
+    "explanation": "Each complete window produces one number. Sorting a copy keeps the original neighbours together for the next window.",
+    "language": "python",
+    "starter_code": "def clean(row):\n    out = []\n    for start in range(len(row) - 2):\n        window = row[start:start + 3]\n        # Append the middle value after sorting this window.\n    return out\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = clean([2,8,3,6])\nassert got == [3,6], \"clean([2,8,3,6]) expected [3,6], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = clean([2,3])\nassert got == [], \"clean([2,3]) expected [], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = clean([9,0,9])\nassert got == [9], \"clean([9,0,9]) expected [9], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m1-frames",
+    "type": "project-step",
+    "version": 1,
+    "title": "Prepare the frames",
+    "prompt": "The starter reads a case number from 0 to 7 and gives you two pictures, `raw_left` and `raw_right`. Keep `case` for later. Add your code below the starter.\n\n1. Add 10 to each pixel in both pictures.\n2. Replace results below 0 with 0 and results above 255 with 255. Count each replacement once.\n3. Save the corrected grids as `left` and `right`. Keep the rows in order.\n4. Print three lines. Print `left`, then `right`, then the combined count. Print the grids as Python lists without labels.",
+    "hints": [
+      "Try one row first. For [-12, 20, 245], adding 10 gives [-2, 30, 255]. Only -2 needs clipping.",
+      "Write one function for a grid. Start a new list for each row. Append each corrected pixel to that list, then append the finished row to the grid. Return the grid and its count."
+    ],
+    "explanation": "Count a pixel before replacing it. A result of exactly 0 or 255 already fits. Add the two counts after processing both pictures.",
+    "project": "dock-guide",
+    "step": 1,
+    "files": {
+      "main.py": "case = int(input())\nscene = [0, 1, 2, 0, 0, 0, 0, 0][case]\nraw_left = [\n    [[0, 0, 190, 190, 0], [0, 0, 220, 220, 0]],\n    [[-15, 0, 0, 0, 0], [0, 0, 0, 0, 0]],\n    [[0, 0, 0, 250, 190], [-10, 0, 0, 245, 220]]\n][scene]\nraw_right = [\n    [[0, 190, 190, 0, 0], [0, 220, 220, 0, 0]],\n    [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]],\n    [[0, 250, 190, 0, 0], [0, 245, 220, 0, 0]]\n][scene]\n\nif case in (6, 7):\n    paint = 165\n    if case == 7:\n        paint = 245\n    raw_left[0][2] = paint\n    raw_right[0][1] = paint\n\n"
+    },
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0" },
+        "stdin": "0\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "[[0, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n[[10, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n1" },
+        "stdin": "1\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "stdout": "[[10, 10, 10, 255, 200], [0, 10, 10, 255, 230]]\n[[10, 255, 200, 10, 10], [10, 255, 230, 10, 10]]\n2" },
+        "stdin": "2\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "Independent motion",
+        "stdin": "3\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t5",
+        "name": "Unmeasured approach",
+        "stdin": "4\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t6",
+        "name": "Closer obstacle",
+        "stdin": "5\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t7",
+        "name": "Unfamiliar paint",
+        "stdin": "6\n",
+        "expected": { "stdout": "[[10, 10, 175, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 175, 200, 10, 10], [10, 230, 230, 10, 10]]\n0" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t8",
+        "name": "Other dock",
+        "stdin": "7\n",
+        "expected": { "stdout": "[[10, 10, 255, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 255, 200, 10, 10], [10, 230, 230, 10, 10]]\n0" },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "m1-border",
+    "type": "debugging",
+    "version": 1,
+    "title": "A false neighbour",
+    "prompt": "Fix `smooth(row)`. For each group of three neighbours, add the values and divide by 3 with `//` to round down. Return the averages in order. The first group currently includes the last pixel by mistake.",
+    "hints": [
+      "When i is 0, what is i - 1?",
+      "Python reads row[-1] from the far end. Start at a centre that has a pixel to its left."
+    ],
+    "explanation": "The first three positions are 0, 1 and 2. Their centre is 1. Starting there prevents the two ends from mixing.",
+    "language": "python",
+    "starter_code": "def smooth(row):\n    out = []\n    for i in range(0, len(row)-1):\n        out.append((row[i-1]+row[i]+row[i+1])//3)\n    return out\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = smooth([3,6,9,3])\nassert got == [6,6], \"smooth([3,6,9,3]) expected [6,6], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = smooth([9,1])\nassert got == [], \"smooth([9,1]) expected [], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = smooth([0,0,2,90])\nassert got == [0,30], \"smooth([0,0,2,90]) expected [0,30], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m1-select",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Choose the stripe filter",
+    "prompt": "Finish `select(row, target)`. Choose one filter for the whole noisy row.\n\n1. Slide a three-pixel window one place at a time. Each window has one clean value in `target`, in the same order.\n2. Find the mean rounded down with `//` and the median for each window.\n3. For each filter, add up the distances from its results to the clean values.\n4. Return 'median' if its total is smaller. Otherwise return 'mean', including ties.",
+    "hints": [
+      "For [2, 14, 2] the mean is 6 and the median is 2. If the target is 3, the errors are 3 and 1.",
+      "Use abs(result - target[i]) for each distance. Compare the two totals after the loop."
+    ],
+    "explanation": "The first window matches target[0], the second matches target[1]. A filter can win one window and still lose overall.",
+    "language": "python",
+    "starter_code": "def select(row, target):\n    mean_error = 0\n    median_error = 0\n    for i in range(len(target)):\n        window = row[i:i + 3]\n        # Find both filter results and update both totals.\n    # Choose one filter for the whole row.\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = select([0,9,0,3],[0,3])\nassert got == 'median', \"select([0,9,0,3],[0,3]) expected 'median', got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = select([4,4,4],[4])\nassert got == 'mean', \"select([4,4,4],[4]) expected 'mean', got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = select([0,9,0],[3])\nassert got == 'mean', \"select([0,9,0],[3]) expected 'mean', got \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Opposing window preferences",
+        "expected": { "exit_code": 0 },
+        "check": "got = select([0,12,0,3],[4,3])\nassert got == 'mean', \"select([0,12,0,3],[4,3]) expected 'mean', got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m1-shift",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Realign and smooth",
+    "prompt": "Finish `shift(grid, dx)`. Slide each row right by `dx` columns, from 0 up to the row width. Ignore gaps on the left and drop pixels that leave the right edge.\n\nFor example, shifting [2, 4, 6, 8] right by 1 leaves [2, 4, 6]. Average each complete group of three remaining neighbours using `// 3`. This row gives [4]. Return one list per row inside a grid. Keep an empty list for any row with fewer than three pixels left.",
+    "hints": [
+      "After shifting, how many original pixels still fit? Keep that many from the left of the original row.",
+      "Use len(row) - dx as the slice stop. This also works when dx is zero. Then average windows as in smooth."
+    ],
+    "explanation": "New gaps contain no measurements. Including zeros there would make the first average too dark.",
+    "language": "python",
+    "starter_code": "def shift(grid, dx):\n    out = []\n    for row in grid:\n        line = []\n        # Keep the pixels that still fit.\n        # Append each three-pixel average to line.\n        out.append(line)\n    return out\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = shift([[1,2,3,9],[2,2,4,5]],1)\nassert got == [[2],[2]], \"shift([[1,2,3,9],[2,2,4,5]],1) expected [[2],[2]], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = shift([[1,2,3]],3)\nassert got == [[]], \"shift([[1,2,3]],3) expected [[]], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = shift([[3,6,9,0]],0)\nassert got == [[6,5]], \"shift([[3,6,9,0]],0) expected [[6,5]], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m1-check-paper",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Pencil detail",
+    "prompt": "Each pair gives the brightness of the paper first and the pencil mark second. Which pair makes the mark stand out most?",
+    "hints": [
+      "Compare the gap within each pair.",
+      "Subtract the smaller reading from the larger one."
+    ],
+    "explanation": "The gap between 230 and 185 is 45. That beats the other gaps of 0 and 15.",
+    "options": [
+      { "id": "a", "text": "230 and 185", "explanation": "The gap is 45." },
+      { "id": "b", "text": "255 and 255", "explanation": "The gap vanishes." },
+      { "id": "c", "text": "95 and 80", "explanation": "Only 15 levels separate them." }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m1-check-turn",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Rotate a drawing",
+    "prompt": "A point turns a quarter turn around (0, 0). What two numbers does Python print?",
+    "hints": [
+      "Which variable appears first in print?",
+      "The minus sign in front of y changes its sign."
+    ],
+    "explanation": "The old y is -8, so -y is 8. The old x is 3. Python prints 8 3.",
+    "language": "python",
+    "code": "x, y = 3, -8\nprint(-y, x)",
+    "expected_output": "8 3"
+  },
+  {
+    "id": "m1-check-mask",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Paper smoothing",
+    "prompt": "The paper has the same brightness at a, b and c. Enter the whole number to divide by so the result stays at that brightness.",
+    "hints": [
+      "Try three pixels that each read 1.",
+      "Count the copies of all three pixels."
+    ],
+    "explanation": "The weights add up to 2 + 5 + 2 = 9. Dividing by 9 preserves the brightness.",
+    "template": "paper = (2*a + 5*b + 2*c) / {{term}}",
+    "blanks": [
+      { "id": "term", "accepted": [ "9" ], "case_sensitive": true, "explanation": "The weights add up to 2 + 5 + 2 = 9. Dividing by 9 preserves the brightness." }
+    ]
+  },
+  {
+    "id": "m1-check-scales",
+    "type": "ordering",
+    "version": 1,
+    "title": "Two previews",
+    "prompt": "Put the steps in order to make two smaller previews of a drawing. Each preview is half as wide as the picture it comes from. Avoid creating false stripes.",
+    "hints": [
+      "Which picture do you start with?",
+      "Smooth each picture before keeping every other column."
+    ],
+    "explanation": "Smooth the original and keep every other column. Repeat those steps on the first preview to make the second.",
+    "items": [
+      { "id": "c", "text": "Smooth preview one" },
+      { "id": "a", "text": "Smooth the original" },
+      { "id": "d", "text": "Keep alternate columns of the smoothed preview to make preview two" },
+      { "id": "b", "text": "Keep alternate columns of that result to make preview one" }
+    ],
+    "correct_order": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  {
+    "id": "m1-check-crop",
+    "type": "debugging",
+    "version": 1,
+    "title": "Off the page",
+    "prompt": "Fix `crop(row, start, width)`. Return a list of `width` pixels starting at position `start`. Positions count from 0. The current code skips the first pixel you want.",
+    "hints": [
+      "Try taking one pixel at position 0.",
+      "A slice includes its start and stops just before its end."
+    ],
+    "explanation": "Starting at start + 1 skips a pixel. Starting at start and stopping before start + width gives exactly width pixels.",
+    "language": "python",
+    "starter_code": "def crop(row, start, width):\n    return row[start+1:start+width]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = crop([7,8,9],1,2)\nassert got == [8,9], \"crop([7,8,9],1,2) expected [8,9], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = crop([3],0,0)\nassert got == [], \"crop([3],0,0) expected [], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = crop([2,5],0,1)\nassert got == [2], \"crop([2,5],0,1) expected [2], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m1-check-dust",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Dust on paper",
+    "prompt": "Read three whole numbers, one per line. Each is a pixel brightness. Print just the median as an integer.",
+    "hints": [
+      "The starter reads the first number. Read two more.",
+      "Sort the three numbers from smallest to largest."
+    ],
+    "explanation": "After sorting, the middle value has one number on either side. A single extreme reading ends up first or last.",
+    "language": "python",
+    "starter_code": "a = int(input())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "stdout": "17" },
+        "stdin": "15\n18\n17\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "0" },
+        "stdin": "0\n0\n0\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "stdout": "10" },
+        "stdin": "9\n255\n10\n",
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "m1-check-contrast",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Calibrate the print",
+    "prompt": "Write `offset(samples, targets, choices)`. Each sample has a matching target at the same position. The list of integer choices has at least one entry.\n\n1. Try each choice by adding it to every original sample. Do not clip the results.\n2. Add up the absolute differences between the adjusted values and their targets.\n3. Return the choice with the smallest total. If several tie, return the first of them in the list.",
+    "hints": [
+      "Start a fresh total for each choice. Use the same choice for every sample in that pass.",
+      "Keep the first choice until you find a strictly smaller total. With no samples, every total is zero."
+    ],
+    "explanation": "Taking the absolute value of each difference prevents opposite errors from cancelling. Keeping the first best score handles ties.",
+    "language": "python",
+    "starter_code": "def offset(samples, targets, choices):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = offset([4,5],[7,8],[1,3])\nassert got == 3, \"offset([4,5],[7,8],[1,3]) expected 3, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = offset([],[],[2,0])\nassert got == 2, \"offset([],[],[2,0]) expected 2, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = offset([4,5,6],[4,5,15],[3,0])\nassert got == 0, \"offset([4,5,6],[4,5,15],[3,0]) expected 0, got \" + repr(got)\n"
+      }
+    ]
+  }
+]

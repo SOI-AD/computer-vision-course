@@ -1,0 +1,10 @@
+{
+  "description": "Follow one echo from transmitter to receiver.",
+  "language": "python",
+  "code": "elapsed = 20\npath = elapsed * 0.3\nprint(path / 2)",
+  "steps": [
+    { "lines": [ 1 ], "caption": "The timer covers both legs in nanoseconds." },
+    { "lines": [ 2 ], "caption": "The total travel distance is 6.0 metres." },
+    { "lines": [ 3 ], "caption": "The instrument reports 3.0 metres." }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "content_id": "computer-vision",
+  "content_version": "1.0.0",
+  "course_file": "course.json",
+  "minimum_app_version": "0.6.0",
+  "project_code": "dock-guide",
+  "protect_submissions": true,
+  "required_features": [
+    "activity:code-editor@1",
+    "activity:debugging@1",
+    "activity:fill-blanks@1",
+    "activity:multiple-choice@1",
+    "activity:ordering@1",
+    "activity:predict-output@1",
+    "activity:project-step@1",
+    "runtime:python@1",
+    "viz:check@1",
+    "viz:compare@1",
+    "viz:explore@1",
+    "viz:picture@1",
+    "viz:points@1",
+    "viz:python-trace@1",
+    "viz:sort@1",
+    "viz:walkthrough@1"
+  ],
+  "schema_version": "1.0",
+  "trainer_recipients": [
+    "age1wejyz8lzqmp5m5ysdhkcwzh0tj0sawfchr4k5glayv3hkv44k3ls8p6fva",
+    "age1dasgj600wfz9hnqhczryg2ccx09ang8dskxm3ay3df8gt8gpts4qcm8fh7"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "question": "Cut one link of weight five. What is its raw cost?",
+  "options": [
+    { "id": "a", "text": "10", "why": "Two endpoints share that link." },
+    { "id": "b", "text": "5", "why": "There is one link.", "correct": true }
+  ]
+}

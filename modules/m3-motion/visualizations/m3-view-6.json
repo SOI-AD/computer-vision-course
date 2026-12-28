@@ -1,0 +1,36 @@
+{
+  "description": "Find two settings with zero error.",
+  "alt": "Two cameras share a rigid rail and sight one adjustable landmark.",
+  "height": 280,
+  "guess": {
+    "question": "Can both cameras and the point slide together without changing error?",
+    "options": [
+      { "text": "Yes", "correct": true },
+      { "text": "No" }
+    ],
+    "after": "Find two settings with zero error."
+  },
+  "inputs": [
+    { "id": "u", "label": "Landmark", "min": 1, "max": 5, "step": 1, "value": 4 },
+    { "id": "v", "label": "Camera origin", "min": 0, "max": 3, "step": 1, "value": 1 }
+  ],
+  "shapes": [
+    { "kind": "line", "x1": "150+65*v", "y1": 220, "x2": "215+65*v", "y2": 220, "stroke": "navy", "width": 3 },
+    { "kind": "line", "x1": "150+65*v", "y1": 220, "x2": "150+65*u", "y2": 44, "stroke": "blue", "width": 3 },
+    { "kind": "line", "x1": "215+65*v", "y1": 220, "x2": "150+65*u", "y2": 44, "stroke": "teal", "width": 3 },
+    { "kind": "object", "name": "camera", "x": "150+65*v", "y": 240, "h": 34 },
+    { "kind": "object", "name": "camera", "x": "215+65*v", "y": 240, "h": 34 },
+    { "kind": "circle", "x": "150+65*u", "y": 44, "r": 10, "fill": "orange" }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Left", "formula": "p", "decimals": 2 },
+    { "id": "out1", "label": "Right", "formula": "p-10", "decimals": 2 },
+    { "id": "out2", "label": "Squared cost", "formula": "2*(p-20)^2", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "The rail keeps the baseline fixed." }
+  ],
+  "values": [
+    { "id": "p", "formula": "10*(u-v)" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Compare ways to record the gap.",
+  "versions": [
+    { "id": "v0", "label": "Continuous mesh", "output": "Observed ───── single face ───── Observed", "note": "A face stretched between the ends would imply support across the gap." },
+    { "id": "v1", "label": "Volume cells", "output": "Observed | Unknown | Unknown | Unknown | Observed", "note": "Two observed cells flank three unknown ones. Their labels retain the gap." }
+  ]
+}

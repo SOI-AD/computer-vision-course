@@ -1,0 +1,525 @@
+[
+  {
+    "id": "m4-cue",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Shifting shadow",
+    "prompt": "A lamp moves above a fixed textured block. Which cue supports metric depth when its painted corners remain matched?",
+    "hints": [
+      "What stays fixed?",
+      "Look for calibrated geometry."
+    ],
+    "explanation": "Stereo uses matched positions and known camera spacing. A shadow can change without a change in depth.",
+    "options": [
+      { "id": "a", "text": "Length of the moving shadow", "explanation": "Lamp direction changes it." },
+      { "id": "b", "text": "Brightness of the top face", "explanation": "Lighting changes that reading." },
+      { "id": "c", "text": "Calibrated corner disparity", "explanation": "The physical corners stay fixed." }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "m4-range",
+    "type": "predict-output",
+    "version": 1,
+    "title": "A larger shift",
+    "prompt": "What does this Python program print?",
+    "hints": [
+      "What changes in the denominator?",
+      "Keep ordinary division formatting."
+    ],
+    "explanation": "Doubling disparity halves depth. Multiplying depth instead reverses the relation.",
+    "language": "python",
+    "code": "d = 3\nprint(18/d, 18/(2*d))",
+    "expected_output": "6.0 3.0"
+  },
+  {
+    "id": "m4-depth",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Metric depth",
+    "prompt": "Write `depth(focal, baseline, disparity)`. Return depth in metres for positive focal length in pixels, baseline in metres and disparity in pixels.",
+    "hints": [
+      "Which quantities have pixel units?",
+      "Cancel pixels to leave metres."
+    ],
+    "explanation": "Focal length and disparity form a ratio that scales the baseline. Multiplying by disparity makes distant objects appear nearer as the separation shrinks.",
+    "language": "python",
+    "starter_code": "def depth(focal, baseline, disparity):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = depth(80,0.25,5)\nassert got == 4, \"depth(80,0.25,5) expected 4, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = depth(12,1,1)\nassert got == 12, \"depth(12,1,1) expected 12, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = depth(32,0.5,8)\nassert got == 2, \"depth(32,0.5,8) expected 2, got \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Fractional metres",
+        "expected": { "exit_code": 0 },
+        "check": "got = depth(18,0.25,3)\nassert got == 1.5, \"depth(18,0.25,3) expected 1.5, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m4-voxel",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Keep gaps visible",
+    "prompt": "Enter the Python singleton literal for an absent reading.",
+    "hints": [
+      "Which value means absent?",
+      "It differs from numeric zero."
+    ],
+    "explanation": "None represents an absent return. Zero would be a numeric reading.",
+    "template": "if reading is {{term}}:\n    label = \"unknown\"",
+    "blanks": [
+      { "id": "term", "accepted": [ "None" ], "case_sensitive": true, "explanation": "None represents an absent return. Zero would be a numeric reading." }
+    ]
+  },
+  {
+    "id": "m4-units",
+    "type": "debugging",
+    "version": 1,
+    "title": "A giant workshop",
+    "prompt": "Repair `metres(f, mm, d)`. Return depth in metres from focal pixels, baseline in millimetres and positive disparity pixels. Results are a thousand times too large.",
+    "hints": [
+      "What length unit survives?",
+      "Convert the baseline before projecting."
+    ],
+    "explanation": "A thousand millimetres make a metre. Using the raw baseline leaves the answer in millimetres.",
+    "language": "python",
+    "starter_code": "def metres(f, mm, d):\n    return f*(mm)/d\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = metres(40,250,5)\nassert got == 2, \"metres(40,250,5) expected 2, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = metres(1000,1,1)\nassert got == 1, \"metres(1000,1,1) expected 1, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = metres(16,500,4)\nassert got == 2, \"metres(16,500,4) expected 2, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m4-cloud",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Lift pixels into space",
+    "prompt": "Write `cloud(samples, f, cx, cy)`. For each (u,v,z) with depth z in metres return a list of (X,Y,Z) tuples in order. Use principal point (cx,cy), positive focal length f on both axes and positive Y down.",
+    "hints": [
+      "Where does the centre ray land?",
+      "Scale offsets by depth divided by focal length."
+    ],
+    "explanation": "The principal point sets the zero direction. Scaling absolute columns moves even the centre ray sideways.",
+    "language": "python",
+    "starter_code": "def cloud(samples, f, cx, cy):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = cloud([(4,5,6),(2,1,3)],3,2,2)\nassert got == [(4,6,6),(0,-1,3)], \"cloud([(4,5,6),(2,1,3)],3,2,2) expected [(4,6,6),(0,-1,3)], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = cloud([],4,0,0)\nassert got == [], \"cloud([],4,0,0) expected [], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = cloud([(3,4,9)],8,3,4)\nassert got == [(0,0,9)], \"cloud([(3,4,9)],8,3,4) expected [(0,0,9)], got \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Unequal centre coordinates",
+        "expected": { "exit_code": 0 },
+        "check": "got = cloud([(1,5,2)],4,3,2)\nassert got == [(-1,1.5,2)], \"cloud([(1,5,2)],4,3,2) expected [(-1,1.5,2)], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m4-map",
+    "type": "project-step",
+    "version": 1,
+    "title": "Map the approach",
+    "prompt": "Keep the previous report in main.py. Append code below it. Use f = 8 pixels, baseline 0.5 m and centre (2, 0). Map the two matched left corners in order, then one approach sample (u,v) = (2,1) with disparity [1,0,4,1,0,2,1,1][case]. Absent corners and nonpositive disparities are unknown. Save valid float (X,Y,Z) tuples in points, count unknown slots in unknown and save the nearest approach depth strictly closer than the first dock corner as nearest (None if unavailable). Print those three values on separate lines.",
+    "hints": [
+      "How many sample slots exist without boxes?",
+      "Compute depth only for positive disparities and compare the approach with the dock."
+    ],
+    "explanation": "The calibrated ratio gives metres for each visible point. Treating a missing reading as zero depth would invent an obstacle.",
+    "project": "dock-guide",
+    "step": 4,
+    "files": {},
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.5, 4.0)]\n0\nNone" },
+        "stdin": "0\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "[[0, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n[[10, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n1\n[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nmissing\n[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nmissing\n[]\nNone\n[]\n3\nNone" },
+        "stdin": "1\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "stdout": "[[10, 10, 10, 255, 200], [0, 10, 10, 255, 230]]\n[[10, 255, 200, 10, 10], [10, 255, 230, 10, 10]]\n2\n[[0, 0, 0, 1, 1], [0, 0, 0, 1, 1]]\n(3, 0, 4, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((3, 0), (1, 0), 2), ((4, 1), (2, 1), 2)]\nTrue\n[(0.25, 0.0, 2.0), (0.5, 0.25, 2.0), (0.0, 0.125, 1.0)]\n0\n1.0" },
+        "stdin": "2\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "Independent motion",
+        "stdin": "3\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nTrue\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.5, 4.0)]\n0\nNone" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t5",
+        "name": "Unmeasured approach",
+        "stdin": "4\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0)]\n1\nNone" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t6",
+        "name": "Closer obstacle",
+        "stdin": "5\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.25, 2.0)]\n0\n2.0" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t7",
+        "name": "Unfamiliar paint",
+        "stdin": "6\n",
+        "expected": { "stdout": "[[10, 10, 175, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 175, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.5, 4.0)]\n0\nNone" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t8",
+        "name": "Other dock",
+        "stdin": "7\n",
+        "expected": { "stdout": "[[10, 10, 255, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 255, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.5, 4.0)]\n0\nNone" },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "m4-holes",
+    "type": "debugging",
+    "version": 1,
+    "title": "Unseen floor",
+    "prompt": "Repair `cells(readings)`. Return a label list for depth readings. None means 'unknown', measured depths below 3 mean 'blocked', others mean 'free'. Gaps currently appear safe.",
+    "hints": [
+      "Trace a missing sample.",
+      "Give missing evidence its own label."
+    ],
+    "explanation": "Only a measurement can support a free label under this rule. A missing return leaves the cell unresolved.",
+    "language": "python",
+    "starter_code": "def cells(readings):\n    out = []\n    for z in readings:\n        if z is None:\n            out.append(\"free\")\n        elif z < 3:\n            out.append(\"blocked\")\n        else:\n            out.append(\"free\")\n    return out\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = cells([1,4])\nassert got == ['blocked','free'], \"cells([1,4]) expected ['blocked','free'], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = cells([])\nassert got ==  [], \"cells([]) expected  [], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = cells([None,3])\nassert got == ['unknown','free'], \"cells([None,3]) expected ['unknown','free'], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m4-clearance",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Coverage along the path",
+    "prompt": "Write `clearance(size, hits, limit)`. Build a row of size cells. Each (index, depth) is a valid observation. Mark unseen cells '?', observed cells '.' and any cell with a depth strictly below limit '#'. Return (joined row string, observed cell count, unknown cell count).",
+    "hints": [
+      "Can two hits describe one cell?",
+      "Let a close observation outrank later distant hits."
+    ],
+    "explanation": "Counting final labels counts each cell once. Overwriting a close return with a far one hides an obstacle.",
+    "language": "python",
+    "starter_code": "def clearance(size, hits, limit):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = clearance(4,[(1,3),(3,1)],3)\nassert got == ('?.?#',2,2), \"clearance(4,[(1,3),(3,1)],3) expected ('?.?#',2,2), got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = clearance(2,[],1)\nassert got == ('??',0,2), \"clearance(2,[],1) expected ('??',0,2), got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = clearance(2,[(0,1),(0,7)],2)\nassert got == ('#?',1,1), \"clearance(2,[(0,1),(0,7)],2) expected ('#?',1,1), got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m4-reliable",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Trust the closest match",
+    "prompt": "Write `nearest(pairs, f, base)`. Each tuple gives (left_x,left_y,right_x,right_y) in rectified frames. Return the smallest depth in metres from equal-row pairs with positive disparity, or None. Use focal pixels f and baseline base in metres.",
+    "hints": [
+      "Which pairs are geometrically possible?",
+      "Check both row agreement and sign before division."
+    ],
+    "explanation": "Filtering first prevents an impossible large disparity winning. The smallest positive disparity gives the farthest depth.",
+    "language": "python",
+    "starter_code": "def nearest(pairs, f, base):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = nearest([(6,1,4,1),(7,2,3,2)],8,1)\nassert got == 2, \"nearest([(6,1,4,1),(7,2,3,2)],8,1) expected 2, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = nearest([(2,0,2,0)],8,1)\nassert got == None, \"nearest([(2,0,2,0)],8,1) expected None, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = nearest([(9,1,1,2),(2,2,3,2),(4,1,2,1)],8,0.5)\nassert got == 2, \"nearest([(9,1,1,2),(2,2,3,2),(4,1,2,1)],8,0.5) expected 2, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m4-check-pot",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Measure the pot",
+    "prompt": "A patterned pot pauses on a turntable. Which observation supports triangulation with calibrated stereo?",
+    "hints": [
+      "What correspondence is needed?",
+      "Find the same surface feature in both images."
+    ],
+    "explanation": "A shared painted dot defines two rays to one point. Different dots give unrelated rays.",
+    "options": [
+      { "id": "a", "text": "The same dot in both views", "explanation": "Both rays target one point." },
+      { "id": "b", "text": "Different dots of similar colour", "explanation": "Similar colour cannot establish identity." },
+      { "id": "c", "text": "One highlight in a single view", "explanation": "One ray lacks a second direction." }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m4-check-pulse",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Pulse echo",
+    "prompt": "What does this Python program print?",
+    "hints": [
+      "How many journeys occur?",
+      "The clock covers departure and return."
+    ],
+    "explanation": "The total path is three metres at this speed in metres per nanosecond. Using the full length doubles range.",
+    "language": "python",
+    "code": "speed = 0.3\nround_trip = 10\nprint(speed * round_trip / 2)",
+    "expected_output": "1.5"
+  },
+  {
+    "id": "m4-check-mesh",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "A supported triangle",
+    "prompt": "Enter the Python Boolean keyword requiring three observed vertices.",
+    "hints": [
+      "Try a missing third vertex.",
+      "Each observation is necessary."
+    ],
+    "explanation": "Conjunction requires all three flags. An alternative would allow an incomplete face.",
+    "template": "keep = a and b {{term}} c",
+    "blanks": [
+      { "id": "term", "accepted": [ "and" ], "case_sensitive": true, "explanation": "Conjunction requires all three flags. An alternative would allow an incomplete face." }
+    ]
+  },
+  {
+    "id": "m4-check-surface",
+    "type": "ordering",
+    "version": 1,
+    "title": "Glaze the model",
+    "prompt": "Order this texture transfer from a calibrated photograph.",
+    "hints": [
+      "What supplies the vertices?",
+      "Check visibility before copying colours."
+    ],
+    "explanation": "Projection gives candidate pixels for each face. Copying before checking visibility may paint the hidden side.",
+    "items": [
+      { "id": "c", "text": "Identify visible projected faces by depth" },
+      { "id": "b", "text": "Project those triangles into the photograph" },
+      { "id": "d", "text": "Copy colours onto those visible faces" },
+      { "id": "a", "text": "Build triangles from observed clay samples" }
+    ],
+    "correct_order": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  {
+    "id": "m4-check-zero",
+    "type": "debugging",
+    "version": 1,
+    "title": "A missing pottery return",
+    "prompt": "Repair `rim(d)`. Return 6 divided by positive disparity d, or None for nonpositive d. A zero return crashes the scanner.",
+    "hints": [
+      "Which input triggers the failure?",
+      "Handle invalid readings before computing a quotient."
+    ],
+    "explanation": "Zero has no finite depth here. Testing only negative values still permits division by zero.",
+    "language": "python",
+    "starter_code": "def rim(d):\n    if d < 0:\n        return None\n    return 6/d\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = rim(2)\nassert got == 3, \"rim(2) expected 3, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = rim(0)\nassert got == None, \"rim(0) expected None, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = rim(-1)\nassert got == None, \"rim(-1) expected None, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m4-check-profile",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Rim profile",
+    "prompt": "Read left then right columns of a matched rim point as integers on separate lines. For focal length 24 pixels and baseline 0.5 metres print depth as a Python float, or unknown for nonpositive disparity.",
+    "hints": [
+      "Which column should be larger?",
+      "Use ordinary division after validating the match."
+    ],
+    "explanation": "The calibration product is twelve. Reversing the subtraction would reject a normal reading.",
+    "language": "python",
+    "starter_code": "left = int(input())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "stdout": "4.0" },
+        "stdin": "9\n6\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "unknown" },
+        "stdin": "5\n5\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "stdout": "unknown" },
+        "stdin": "1\n4\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "Second boundary",
+        "expected": { "stdout": "1.5" },
+        "stdin": "10\n2\n",
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "m4-check-coverage",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Unscanned clay",
+    "prompt": "Write `coverage(n, seen)`. Return (binary list, number of gaps) for n cells. Each valid zero-based index in seen marks an observed cell with 1. Use 0 elsewhere.",
+    "hints": [
+      "Can the scanner revisit a cell?",
+      "Mark positions before counting gaps."
+    ],
+    "explanation": "Repeated visits leave a cell observed once. Subtracting the number of visits can undercount gaps.",
+    "language": "python",
+    "starter_code": "def coverage(n, seen):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = coverage(5,[1,4])\nassert got == ([0,1,0,0,1],3), \"coverage(5,[1,4]) expected ([0,1,0,0,1],3), got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = coverage(0,[])\nassert got == ([],0), \"coverage(0,[]) expected ([],0), got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = coverage(3,[2,2])\nassert got == ([0,0,1],2), \"coverage(3,[2,2]) expected ([0,0,1],2), got \" + repr(got)\n"
+      }
+    ]
+  }
+]

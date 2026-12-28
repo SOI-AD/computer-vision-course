@@ -1,0 +1,30 @@
+{
+  "description": "Slide the orange window from left to right.",
+  "alt": "A robot faces one wide highlight and two narrow bars on a dark floor strip.",
+  "height": 280,
+  "guess": {
+    "question": "Which patch has more transitions?",
+    "options": [
+      { "text": "The separated bars", "correct": true },
+      { "text": "The broad highlight" }
+    ],
+    "after": "Slide the orange window from left to right."
+  },
+  "inputs": [
+    { "id": "u", "label": "Window start", "min": 0, "max": 5, "step": 1, "value": 0 }
+  ],
+  "shapes": [
+    { "kind": "object", "name": "robot", "x": 55, "y": 204, "h": 86 },
+    { "kind": "rect", "x": 100, "y": 80, "w": 500, "h": 130, "fill": "navy" },
+    { "kind": "rect", "x": 150, "y": 90, "w": 150, "h": 110, "fill": "white" },
+    { "kind": "rect", "x": 400, "y": 90, "w": 50, "h": 110, "fill": "white" },
+    { "kind": "rect", "x": 500, "y": 90, "w": 50, "h": 110, "fill": "white" },
+    { "kind": "rect", "x": "100+50*u", "y": 75, "w": 250, "h": 140, "fill": "white", "opacity": 0.26, "stroke": "orange", "width": 6 }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Internal transitions", "formula": "pick(u,2,1,2,3,3,4)", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "Count both rising and falling edges." }
+  ]
+}

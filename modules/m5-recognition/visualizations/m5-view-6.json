@@ -1,0 +1,10 @@
+{
+  "description": "Inspect the supplied model outputs.",
+  "language": "python",
+  "code": "responses = [1, 8, 2]\nattention = [0.7, 0.1, 0.2]\nproposal = 175",
+  "steps": [
+    { "lines": [ 1 ], "caption": "The CNN feature map peaks at the middle patch." },
+    { "lines": [ 2 ], "caption": "This query gives the first patch most weight." },
+    { "lines": [ 3 ], "caption": "A generator suggests brightness 175 in an unseen cell. It remains unverified." }
+  ]
+}

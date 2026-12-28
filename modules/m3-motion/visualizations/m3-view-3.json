@@ -1,0 +1,32 @@
+{
+  "description": "Move the camera, then zoom without moving.",
+  "alt": "A camera slides on a rail beneath a landmark. A dot shows the image position.",
+  "height": 280,
+  "guess": {
+    "question": "Which control moves the camera centre?",
+    "options": [
+      { "text": "Focal length" },
+      { "text": "Position", "correct": true }
+    ],
+    "after": "Move the camera, then zoom without moving."
+  },
+  "inputs": [
+    { "id": "u", "label": "Position", "min": -2, "max": 3, "step": 1, "value": 0 },
+    { "id": "v", "label": "Focal pixels", "min": 20, "max": 80, "step": 10, "value": 40 }
+  ],
+  "shapes": [
+    { "kind": "line", "x1": 150, "y1": 190, "x2": 500, "y2": 190, "stroke": "navy", "width": 3 },
+    { "kind": "circle", "x": 400, "y": 30, "r": 9, "fill": "orange" },
+    { "kind": "line", "x1": "320+40*u", "y1": 190, "x2": 400, "y2": 30, "stroke": "blue", "width": 3 },
+    { "kind": "object", "name": "camera", "x": "320+40*u", "y": 210, "h": 40 },
+    { "kind": "rect", "x": 220, "y": 235, "w": 200, "h": 28, "fill": "navy" },
+    { "kind": "line", "x1": 320, "y1": 232, "x2": 320, "y2": 266, "stroke": "grey", "width": 3 },
+    { "kind": "circle", "x": "320+v*(2-u)/4", "y": 249, "r": 7, "fill": "yellow" }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Column", "formula": "100+v*(2-u)/4", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "The projected dot is measured from column 100." }
+  ]
+}

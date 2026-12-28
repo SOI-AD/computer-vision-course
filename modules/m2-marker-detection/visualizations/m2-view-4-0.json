@@ -1,0 +1,9 @@
+{
+  "description": "Trace the two disconnected islands in a binary image.",
+  "language": "python",
+  "code": "edges, hierarchy = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)\nprint(len(edges))",
+  "steps": [
+    { "lines": [ 1 ], "caption": "External retrieval keeps outer outlines. Straight stretches need only endpoints." },
+    { "lines": [ 2 ], "caption": "The two separate islands give 2." }
+  ]
+}

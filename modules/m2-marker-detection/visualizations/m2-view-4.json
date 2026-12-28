@@ -1,0 +1,36 @@
+{
+  "description": "Drag the right handle beyond the glint.",
+  "alt": "A loop surrounds the dock with glare to its right.",
+  "height": 280,
+  "guess": {
+    "question": "Can a wider loop include glare?",
+    "options": [
+      { "text": "No, the spot is separate" },
+      { "text": "Yes, once it reaches the spot", "correct": true }
+    ],
+    "after": "Drag the right handle beyond the glint."
+  },
+  "inputs": [
+    { "id": "u", "label": "Right edge", "min": 310, "max": 530, "step": 10, "value": 330 }
+  ],
+  "shapes": [
+    { "kind": "rect", "x": 65, "y": 40, "w": 510, "h": 200, "fill": "navy" },
+    { "kind": "rect", "x": 170, "y": 80, "w": 130, "h": 120, "fill": "white" },
+    { "kind": "circle", "x": 450, "y": 140, "r": 20, "fill": "yellow" },
+    { "kind": "rect", "x": 150, "y": 60, "w": "u-150", "h": 160, "fill": "white", "opacity": 0.26, "stroke": "orange", "width": 6 },
+    {
+      "kind": "circle",
+      "x": "u",
+      "y": 140,
+      "r": 11,
+      "fill": "orange",
+      "drag": { "x": "u" }
+    }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Glare centre inside", "formula": "if(u>=450,1,0)", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "The handle sets the right edge of the candidate." }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Pick a spacing for a sinusoidal stripe pattern.",
+  "layout": "cards",
+  "parts": [
+    { "id": "v0", "label": "Eight columns", "detail": "Two cycles give a peak at bin 2." },
+    { "id": "v1", "label": "Four columns", "detail": "Four cycles give a peak at bin 4." },
+    { "id": "v2", "label": "Two columns", "detail": "Alternating bright and dark samples give bin 8." }
+  ]
+}

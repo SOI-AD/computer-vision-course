@@ -1,0 +1,40 @@
+{
+  "id": "m1-image-formation",
+  "title": "Image formation and processing",
+  "order": 1,
+  "difficulty": "beginner",
+  "skills": [
+    "map-pixels",
+    "filter-image"
+  ],
+  "prerequisites": [],
+  "description": "A campus robot needs to see a faded docking marker in a dim workshop.",
+  "estimated_minutes": 540,
+  "xp_reward": 100,
+  "learning_objectives": [
+    "Trace a corner through a camera and a coordinate change",
+    "Compare filters against a clean stripe"
+  ],
+  "levels": [
+    {
+      "activity": "m1-exposure",
+      "primary_skill": "map-pixels",
+      "practice_rating": 800,
+      "story": { "title": "The missing stripe", "scenario": "A campus robot needs to see a faded docking marker in a dim workshop.", "context": "The report prints two corrected brightness grids and the number of clipped samples.", "task": "Choose why two bright stripes become indistinguishable." },
+      "learn": "learn/01-exposure.md"
+    },
+    { "activity": "m1-corner", "primary_skill": "map-pixels", "practice_rating": 900, "learn": "learn/02-corner.md" },
+    { "activity": "m1-gain", "primary_skill": "map-pixels", "practice_rating": 1000, "learn": "learn/03-gain.md" },
+    { "activity": "m1-weights", "primary_skill": "filter-image", "practice_rating": 1000, "learn": "learn/04-weights.md" },
+    { "activity": "m1-axes", "primary_skill": "map-pixels", "practice_rating": 1100, "learn": "learn/05-axes.md" },
+    { "activity": "m1-median", "primary_skill": "filter-image", "practice_rating": 1200, "learn": "learn/06-median.md" },
+    { "activity": "m1-frames", "primary_skill": "map-pixels", "practice_rating": 1250, "learn": "learn/07-frames.md" },
+    { "activity": "m1-border", "primary_skill": "filter-image", "practice_rating": 1300 },
+    { "activity": "m1-select", "primary_skill": "filter-image", "practice_rating": 1500, "learn": "learn/07-select.md" },
+    { "activity": "m1-shift", "primary_skill": "map-pixels", "practice_rating": 1600 }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": { "minimum_assessment_score": 60, "required_activities": [ "m1-gain", "m1-axes", "m1-median", "m1-frames", "m1-border", "m1-select", "m1-shift" ] }
+}

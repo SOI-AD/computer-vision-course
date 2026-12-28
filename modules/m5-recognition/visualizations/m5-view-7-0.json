@@ -1,0 +1,7 @@
+{
+  "question": "Is a new frame from the training run an independent test run?",
+  "options": [
+    { "id": "a", "text": "Yes", "why": "A new frame number alone cannot separate runs." },
+    { "id": "b", "text": "No", "why": "It shares the recording.", "correct": true }
+  ]
+}

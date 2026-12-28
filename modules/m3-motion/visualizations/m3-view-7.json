@@ -1,0 +1,7 @@
+{
+  "description": "Compare fits to the same four arrows.",
+  "versions": [
+    { "id": "v0", "label": "Translation", "output": "Floor predictions (px) = [2, 2, 2]\nFloor residuals (px) = [−1, 0, 1]\nCart residual = 8 − 2 = 6 px", "note": "Predict 2 everywhere. Floor residuals are −1, 0, 1. Cart residual is 6." },
+    { "id": "v1", "label": "Linear spline", "output": "Floor predictions (px) = [1, 2, 3]\nFloor residuals (px) = [0, 0, 0]\nCart residual = 8 − 2 = 6 px", "note": "Join floor shifts 1, 2, 3 with straight segments. Floor residuals vanish. Cart residual remains 6." }
+  ]
+}

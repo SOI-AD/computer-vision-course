@@ -1,0 +1,43 @@
+{
+  "description": "Slide the lamp across the two samples.",
+  "alt": "A sliding lamp lights two equal tiles differently.",
+  "height": 280,
+  "guess": {
+    "question": "Will the corrected values follow the lamp?",
+    "options": [
+      { "text": "Yes, they switch order" },
+      { "text": "No, both stay constant", "correct": true }
+    ],
+    "after": "Slide the lamp across the two samples."
+  },
+  "inputs": [
+    { "id": "u", "label": "Lamp position", "min": 190, "max": 450, "step": 10, "value": 230 }
+  ],
+  "shapes": [
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": "u",
+      "y": 82,
+      "h": 53,
+      "drag": { "x": "u" }
+    },
+    { "kind": "line", "x1": "u", "y1": 82, "x2": 190, "y2": 155, "stroke": "yellow", "width": 3 },
+    { "kind": "line", "x1": "u", "y1": 82, "x2": 450, "y2": 155, "stroke": "yellow", "width": 3 },
+    { "kind": "rect", "x": 100, "y": 155, "w": 180, "h": 75, "fill": "teal", "shade": "0.6*a" },
+    { "kind": "rect", "x": 360, "y": 155, "w": 180, "h": 75, "fill": "teal", "shade": "0.6*b" }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Left intensity", "formula": "0.6*a", "decimals": 2 },
+    { "id": "out1", "label": "Right intensity", "formula": "0.6*b", "decimals": 2 },
+    { "id": "out2", "label": "Corrected left", "formula": "0.6*a/a", "decimals": 2 },
+    { "id": "out3", "label": "Corrected right", "formula": "0.6*b/b", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "The lighting weights change linearly in this simulation." }
+  ],
+  "values": [
+    { "id": "a", "formula": "1-(u-190)/400" },
+    { "id": "b", "formula": "1-(450-u)/400" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Compare the translated predictions with the three observations.",
+  "x": { "label": "New column", "min": 0, "max": 12 },
+  "y": { "label": "New row", "min": 0, "max": 12 },
+  "model": "line",
+  "points": [
+    { "id": "p0", "x": 4, "y": 3 },
+    { "id": "p1", "x": 6, "y": 3 },
+    { "id": "p2", "x": 8, "y": 3 }
+  ]
+}

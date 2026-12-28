@@ -1,0 +1,34 @@
+{
+  "description": "Slide the block by changing disparity.",
+  "alt": "A block sits at the intersection of two sight lines above stereo cameras.",
+  "height": 280,
+  "guess": {
+    "question": "Where does one extra pixel matter most?",
+    "options": [
+      { "text": "Small disparity", "correct": true },
+      { "text": "Large disparity" }
+    ],
+    "after": "Slide the block by changing disparity."
+  },
+  "inputs": [
+    { "id": "u", "label": "Disparity", "min": 2, "max": 8, "step": 1, "value": 4 }
+  ],
+  "shapes": [
+    { "kind": "line", "x1": 255, "y1": 240, "x2": 385, "y2": 240, "stroke": "navy", "width": 3 },
+    { "kind": "line", "x1": 255, "y1": 240, "x2": 320, "y2": "240-32*z", "stroke": "blue", "width": 3 },
+    { "kind": "line", "x1": 385, "y1": 240, "x2": 320, "y2": "240-32*z", "stroke": "teal", "width": 3 },
+    { "kind": "object", "name": "camera", "x": 255, "y": 260, "h": 36 },
+    { "kind": "object", "name": "camera", "x": 385, "y": 260, "h": 36 },
+    { "kind": "object", "name": "crate", "x": 320, "y": "255-32*z", "h": 32 }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Depth in metres", "formula": "z", "decimals": 2 },
+    { "id": "out1", "label": "Loss for one more pixel", "formula": "z-12/(u+1)", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "The shaded block moves towards the baseline as disparity grows." }
+  ],
+  "values": [
+    { "id": "z", "formula": "12/u" }
+  ]
+}

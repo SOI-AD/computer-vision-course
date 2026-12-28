@@ -1,0 +1,60 @@
+{
+  "description": "Drag the corner across the grid and adjust its row.",
+  "alt": "An orange marker slides over a square grid.",
+  "height": 280,
+  "guess": {
+    "question": "Moving right changes which value?",
+    "options": [
+      { "text": "Row" },
+      { "text": "Column", "correct": true }
+    ],
+    "after": "Drag the corner across the grid and adjust its row."
+  },
+  "inputs": [
+    { "id": "u", "label": "Horizontal position", "min": 140, "max": 500, "step": 40, "value": 220 },
+    { "id": "v", "label": "Row", "min": 0, "max": 4, "step": 1, "value": 2 }
+  ],
+  "shapes": [
+    {
+      "kind": "line",
+      "x1": "120+40*k",
+      "y1": 40,
+      "x2": "120+40*k",
+      "y2": 240,
+      "stroke": "grey",
+      "width": 1,
+      "repeat": [
+        { "id": "k", "count": 11 }
+      ]
+    },
+    {
+      "kind": "line",
+      "x1": 120,
+      "y1": "40+40*k",
+      "x2": 520,
+      "y2": "40+40*k",
+      "stroke": "grey",
+      "width": 1,
+      "repeat": [
+        { "id": "k", "count": 6 }
+      ]
+    },
+    {
+      "kind": "circle",
+      "x": "u",
+      "y": "60+40*v",
+      "r": 13,
+      "fill": "orange",
+      "drag": { "x": "u" }
+    },
+    { "kind": "text", "x": 140, "y": 20, "text": "0", "fill": "ink", "size": 16 },
+    { "kind": "text", "x": 500, "y": 20, "text": "9", "fill": "ink", "size": 16 }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Column", "formula": "(u-140)/40", "decimals": 2 },
+    { "id": "out1", "label": "Row", "formula": "v", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "Each square spans 40 drawing units." }
+  ]
+}

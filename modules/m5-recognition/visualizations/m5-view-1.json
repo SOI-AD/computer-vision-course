@@ -1,0 +1,29 @@
+{
+  "description": "Slide the camera right to uncover the paint.",
+  "alt": "A cart slides across a narrow painted stripe as the camera moves on a rail.",
+  "height": 280,
+  "guess": {
+    "question": "What becomes visible from the right?",
+    "options": [
+      { "text": "Less stripe" },
+      { "text": "More stripe", "correct": true }
+    ],
+    "after": "Slide the camera right to uncover the paint."
+  },
+  "inputs": [
+    { "id": "u", "label": "Camera position", "min": 0, "max": 6, "step": 1, "value": 0 }
+  ],
+  "shapes": [
+    { "kind": "rect", "x": 60, "y": 20, "w": 520, "h": 160, "fill": "navy" },
+    { "kind": "rect", "x": "365-15*u", "y": 75, "w": 20, "h": 70, "fill": "yellow" },
+    { "kind": "object", "name": "cart", "x": "375-30*u", "y": 173, "h": 130 },
+    { "kind": "line", "x1": 130, "y1": 232, "x2": 510, "y2": 232, "stroke": "navy", "width": 3 },
+    { "kind": "object", "name": "camera", "x": "140+60*u", "y": 253, "h": 42 }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Relative shift", "formula": "15*u", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "The cart moves twice as far across the image as the stripe." }
+  ]
+}

@@ -1,0 +1,536 @@
+[
+  {
+    "id": "m5-hidden",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "A shared ray",
+    "prompt": "In the halfway view a blue stripe at depth four and a red stripe at depth two cover the same pixel. Both are opaque. What appears?",
+    "hints": [
+      "Follow the viewing ray.",
+      "Stop at its first surface."
+    ],
+    "explanation": "Red blocks the blue surface. Blending would falsely make the front stripe transparent.",
+    "options": [
+      { "id": "a", "text": "Blue paint", "explanation": "It is hidden." },
+      { "id": "b", "text": "Red paint", "explanation": "It is closer." },
+      { "id": "c", "text": "Purple mix", "explanation": "Opaque layers block one another." }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "m5-blend",
+    "type": "predict-output",
+    "version": 1,
+    "title": "A shared patch",
+    "prompt": "What does this Python program print?",
+    "hints": [
+      "Which view has three shares?",
+      "Sum before floor division."
+    ],
+    "explanation": "The weighted total is 364. Equal mixing would give the wrong view.",
+    "language": "python",
+    "code": "a, b = 64, 100\nprint((a + 3*b)//4)",
+    "expected_output": "91"
+  },
+  {
+    "id": "m5-shift",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Move the camera",
+    "prompt": "Write `project(x, z, move, f, centre)`. Return the unrounded column of a point at world X coordinate x and positive depth z after the camera moves right by move with no turn. Use focal pixels f and centre column centre.",
+    "hints": [
+      "Which direction does the scene seem to move?",
+      "Express x relative to the new camera."
+    ],
+    "explanation": "The camera origin moves right, reducing relative X. Adding the movement would shift the scene in the wrong direction.",
+    "language": "python",
+    "starter_code": "def project(x, z, move, f, centre):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = project(4,2,1,8,10)\nassert got == 22, \"project(4,2,1,8,10) expected 22, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = project(2,4,2,6,7)\nassert got == 7, \"project(2,4,2,6,7) expected 7, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = project(0,4,1,6,2)\nassert got == 0.5, \"project(0,4,1,6,2) expected 0.5, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m5-identity",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Accept a template",
+    "prompt": "Enter a comparison operator accepting the smallest error only if it is strictly below limit.",
+    "hints": [
+      "Are larger errors better?",
+      "Reject equality here."
+    ],
+    "explanation": "Small errors indicate agreement. Including equality would relax this cutoff.",
+    "template": "known = min(errors) {{term}} limit",
+    "blanks": [
+      { "id": "term", "accepted": [ "<" ], "case_sensitive": true, "explanation": "Small errors indicate agreement. Including equality would relax this cutoff." }
+    ]
+  },
+  {
+    "id": "m5-occlusion",
+    "type": "debugging",
+    "version": 1,
+    "title": "The disappearing foreground",
+    "prompt": "Repair `front(samples)`. Return the label of the nearest (depth,label) in a nonempty list, keeping the first on ties. A rear panel covers the cart.",
+    "hints": [
+      "Which surface blocks the ray?",
+      "Update only on a strictly better depth."
+    ],
+    "explanation": "The smallest forward depth wins. Maximizing distance reveals the background through an opaque object.",
+    "language": "python",
+    "starter_code": "def front(samples):\n    best = samples[0]\n    for item in samples:\n        if item[0] > best[0]:\n            best = item\n    return best[1]\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = front([(4,'A'),(2,'B')])\nassert got == 'B', \"front([(4,'A'),(2,'B')]) expected 'B', got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = front([(1,'B')])\nassert got == 'B', \"front([(1,'B')]) expected 'B', got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = front([(3,'A'),(3,'B'),(9,'C')])\nassert got == 'A', \"front([(3,'A'),(3,'B'),(9,'C')]) expected 'A', got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m5-match",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Read damaged paint",
+    "prompt": "Write `score(view, template)`. Return total absolute brightness error over corresponding visible samples only. The equal-length view uses None for gaps. Return None when nothing is visible.",
+    "hints": [
+      "Is black a gap?",
+      "Count valid comparisons before summing."
+    ],
+    "explanation": "A measured zero still carries evidence. Calling an empty comparison a perfect match rewards missing data.",
+    "language": "python",
+    "starter_code": "def score(view, template):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = score([3,None,8],[2,6,10])\nassert got == 3, \"score([3,None,8],[2,6,10]) expected 3, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = score([None],[5])\nassert got == None, \"score([None],[5]) expected None, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = score([0,9],[7,9])\nassert got == 7, \"score([0,9],[7,9]) expected 7, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m5-decision",
+    "type": "project-step",
+    "version": 1,
+    "title": "Identify the dock",
+    "prompt": "Keep the previous report in main.py. Append code below it. Render points into a five-column text row viewed from X = 0.5 m. Use column floor(2 + 8*(X-0.5)/Z), ignore offscreen points and keep the nearest per column, first on ties. Use ? for gaps and # for the approach sample. With matches, label both dock points using corrected left brightness at the first matched corner. Values within 10 of 200 mean A, within 10 of 255 mean B, otherwise unknown (draw U). Print the row, then the first visible dock letter A or B (unknown if neither), then approach only for visible A with moving False, zero unknown samples and nearest None, otherwise wait. Print each on its own line. Finally evaluate the same brightness rule on separate held-out runs (205,A), (250,A), (170,B), (255,B). Print wrong known predictions then unknown predictions as two space-separated counts.",
+    "hints": [
+      "Which variables distinguish gaps from observed points?",
+      "Keep a depth beside each symbol and reuse one classifier for the held-out runs."
+    ],
+    "explanation": "Only visible evidence can identify the assigned dock. Trusting an unobserved marker or ignoring motion would allow an unsupported approach.",
+    "project": "dock-guide",
+    "step": 5,
+    "files": {},
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": {
+          "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.5, 4.0)]\n0\nNone\n?AA??\nA\napproach\n1 1"
+        },
+        "stdin": "0\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "[[0, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n[[10, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n1\n[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nmissing\n[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nmissing\n[]\nNone\n[]\n3\nNone\n?????\nunknown\nwait\n1 1" },
+        "stdin": "1\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": {
+          "stdout": "[[10, 10, 10, 255, 200], [0, 10, 10, 255, 230]]\n[[10, 255, 200, 10, 10], [10, 255, 230, 10, 10]]\n2\n[[0, 0, 0, 1, 1], [0, 0, 0, 1, 1]]\n(3, 0, 4, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((3, 0), (1, 0), 2), ((4, 1), (2, 1), 2)]\nTrue\n[(0.25, 0.0, 2.0), (0.5, 0.25, 2.0), (0.0, 0.125, 1.0)]\n0\n1.0\n?BB??\nB\nwait\n1 1"
+        },
+        "stdin": "2\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "Independent motion",
+        "stdin": "3\n",
+        "expected": {
+          "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nTrue\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.5, 4.0)]\n0\nNone\n?AA??\nA\nwait\n1 1"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t5",
+        "name": "Unmeasured approach",
+        "stdin": "4\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0)]\n1\nNone\n?AA??\nA\nwait\n1 1" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t6",
+        "name": "Closer obstacle",
+        "stdin": "5\n",
+        "expected": {
+          "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.25, 2.0)]\n0\n2.0\n#AA??\nA\nwait\n1 1"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t7",
+        "name": "Unfamiliar paint",
+        "stdin": "6\n",
+        "expected": {
+          "stdout": "[[10, 10, 175, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 175, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.5, 4.0)]\n0\nNone\n?UU??\nunknown\nwait\n1 1"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t8",
+        "name": "Other dock",
+        "stdin": "7\n",
+        "expected": {
+          "stdout": "[[10, 10, 255, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 255, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse\n[(0.0, 0.0, 4.0), (0.5, 0.5, 4.0), (0.0, 0.5, 4.0)]\n0\nNone\n?BB??\nB\nwait\n1 1"
+        },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "m5-leak",
+    "type": "debugging",
+    "version": 1,
+    "title": "Neighbours in both sets",
+    "prompt": "Repair `split(frames, hold)`. Return (train, test) lists of (run, frame_number) tuples preserving order. All frames of run hold go to test and the rest to train. Neighbouring frames now leak across sets.",
+    "hints": [
+      "What does each tuple field represent?",
+      "Group by the shared recording identifier."
+    ],
+    "explanation": "Run membership keeps adjacent observations together. Frame numbers can repeat across recordings.",
+    "language": "python",
+    "starter_code": "def split(frames, hold):\n    train, test = [], []\n    for item in frames:\n        if item[1] == hold:\n            test.append(item)\n        else:\n            train.append(item)\n    return train,test\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = split([(1,2),(2,3)],2)\nassert got == ([(1,2)],[(2,3)]), \"split([(1,2),(2,3)],2) expected ([(1,2)],[(2,3)]), got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = split([],1)\nassert got == ([],[]), \"split([],1) expected ([],[]), got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = split([(4,1),(4,2),(2,4)],4)\nassert got == ([(2,4)],[(4,1),(4,2)]), \"split([(4,1),(4,2),(2,4)],4) expected ([(2,4)],[(4,1),(4,2)]), got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m5-audit",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Audit the gate",
+    "prompt": "Write `audit(rows, trained)`. Rows contain (run, actual, predicted) with labels A or B or 'unknown'. Skip runs in trained. Return (false accepts, misses) for assigned dock A. A false accept predicts A for another label. A miss fails to predict A for actual A.",
+    "hints": [
+      "Which runs are unseen?",
+      "Count each direction of an A error separately."
+    ],
+    "explanation": "Only unseen runs estimate new performance. Total disagreement also counts changes between two non-target labels.",
+    "language": "python",
+    "starter_code": "def audit(rows, trained):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = audit([(1,'B','A'),(2,'A','unknown'),(3,'A','A')],[])\nassert got == (1,1), \"audit([(1,'B','A'),(2,'A','unknown'),(3,'A','A')],[]) expected (1,1), got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = audit([(1,'A','B')],[1])\nassert got == (0,0), \"audit([(1,'A','B')],[1]) expected (0,0), got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = audit([(2,'B','unknown'),(3,'unknown','A'),(1,'A','B')],[1])\nassert got == (1,0), \"audit([(2,'B','unknown'),(3,'unknown','A'),(1,'A','B')],[1]) expected (1,0), got \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Two missed arrivals",
+        "expected": { "exit_code": 0 },
+        "check": "got = audit([(3,'A','B'),(4,'A','unknown')],[1])\nassert got == (0,2), \"audit([(3,'A','B'),(4,'A','unknown')],[1]) expected (0,2), got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m5-preview",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Rebuild a stereo row",
+    "prompt": "Write `preview(left, right, pairs)`. Corrected rows have equal width. Keep (l,r) index pairs only when both samples exceed 100 and l exceeds r. Depth is 4/(l-r). At column floor((l+r)/2) store the floor mean brightness of the nearest valid pair, first on ties. Return a list of original width with None for gaps.",
+    "hints": [
+      "Which pairs pass both masks?",
+      "Compare depths at each destination before painting."
+    ],
+    "explanation": "Valid matches determine the midpoint projection. Replacing the front sample by the last arrival can expose a hidden stripe.",
+    "language": "python",
+    "starter_code": "def preview(left, right, pairs):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = preview([0,0,151],[120,0,0],[(2,0)])\nassert got == [None,135,None], \"preview([0,0,151],[120,0,0],[(2,0)]) expected [None,135,None], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = preview([201],[201],[(0,0)])\nassert got == [None], \"preview([201],[201],[(0,0)]) expected [None], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = preview([0,0,200,140],[120,180,0,0],[(3,0),(2,1)])\nassert got == [None,130,None,None], \"preview([0,0,200,140],[120,180,0,0],[(3,0),(2,1)]) expected [None,130,None,None], got \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Second boundary",
+        "expected": { "exit_code": 0 },
+        "check": "got = preview([0,100,170],[152,90,0],[(1,0),(2,1)])\nassert got == [None,None,None], \"preview([0,100,170],[152,90,0],[(1,0),(2,1)]) expected [None,None,None], got \" + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "Nearer pair arrives last",
+        "expected": { "exit_code": 0 },
+        "check": "got = preview([0,0,200,140],[120,180,0,0],[(2,1),(3,0)])\nassert got == [None,130,None,None], \"preview([0,0,200,140],[120,180,0,0],[(2,1),(3,0)]) expected [None,130,None,None], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m5-check-shelf",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Shelf view",
+    "prompt": "A ray hits a carton at one metre then a jar at three metres. Which opaque face is visible?",
+    "hints": [
+      "Trace from the camera.",
+      "The first hit blocks later ones."
+    ],
+    "explanation": "The carton intercepts the ray. A visible jar elsewhere need not appear on this ray.",
+    "options": [
+      { "id": "a", "text": "The jar face", "explanation": "It lies behind the carton." },
+      { "id": "b", "text": "Both faces mixed", "explanation": "That assumes transparency." },
+      { "id": "c", "text": "The carton face", "explanation": "It blocks the ray first." }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "m5-check-ray",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Blend a shelf label",
+    "prompt": "What does this Python program print?",
+    "hints": [
+      "Count the shares.",
+      "Multiply the first reading before adding."
+    ],
+    "explanation": "The total 159 divides into three equal shares. A plain average ignores the extra weight.",
+    "language": "python",
+    "code": "print((2*37 + 85)//3)",
+    "expected_output": "53"
+  },
+  {
+    "id": "m5-check-label",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Exact package",
+    "prompt": "Enter one Python equality operator for exact package ID agreement within a shared category.",
+    "hints": [
+      "Is a comparison or assignment needed?",
+      "The result must be Boolean."
+    ],
+    "explanation": "Equality tests the exact IDs. Assignment would change a value instead.",
+    "template": "same_item = query_id {{term}} stored_id",
+    "blanks": [
+      { "id": "term", "accepted": [ "==" ], "case_sensitive": true, "explanation": "Equality tests the exact IDs. Assignment would change a value instead." }
+    ]
+  },
+  {
+    "id": "m5-check-test",
+    "type": "ordering",
+    "version": 1,
+    "title": "A fresh recording",
+    "prompt": "Arrange a fair shelf evaluation.",
+    "hints": [
+      "When must you reserve sessions?",
+      "Freeze the model before testing."
+    ],
+    "explanation": "Separating recordings first limits leakage. Tuning on test labels would bias the measured error.",
+    "items": [
+      { "id": "d", "text": "Compare those predictions with reserved labels" },
+      { "id": "a", "text": "Divide sessions into development and test groups" },
+      { "id": "c", "text": "Predict labels for the reserved sessions with the frozen templates" },
+      { "id": "b", "text": "Build and freeze templates using only the development group" }
+    ],
+    "correct_order": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  {
+    "id": "m5-check-front",
+    "type": "debugging",
+    "version": 1,
+    "title": "Shelf overlap",
+    "prompt": "Repair `visible(a, b)`. Return the nearer of two positive package depths. The shelf currently shows the rear package.",
+    "hints": [
+      "Draw a ray from the viewer.",
+      "Compare distance along that ray."
+    ],
+    "explanation": "The first surface blocks the second. Taking the larger depth looks through it.",
+    "language": "python",
+    "starter_code": "def visible(a, b):\n    return max(a,b)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = visible(7,3)\nassert got == 3, \"visible(7,3) expected 3, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = visible(2,2)\nassert got == 2, \"visible(2,2) expected 2, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = visible(1,8)\nassert got == 1, \"visible(1,8) expected 1, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m5-check-view",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Shelf strip",
+    "prompt": "Write `shelf(width, samples)`. Return a string of width characters. For each valid (column, depth, letter), show the nearest single letter at that column, first on ties. Use ? for unseen cells.",
+    "hints": [
+      "Which positions have no measurements?",
+      "Store depth alongside each visible character."
+    ],
+    "explanation": "Comparing within a column resolves overlap. Sorting by letter would ignore which package is in front.",
+    "language": "python",
+    "starter_code": "def shelf(width, samples):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = shelf(4,[(0,2,'T'),(3,5,'Y')])\nassert got == 'T??Y', \"shelf(4,[(0,2,'T'),(3,5,'Y')]) expected 'T??Y', got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = shelf(2,[])\nassert got == '??', \"shelf(2,[]) expected '??', got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = shelf(2,[(1,1,'K'),(1,5,'J'),(1,1,'P')])\nassert got == '?K', \"shelf(2,[(1,1,'K'),(1,5,'J'),(1,1,'P')]) expected '?K', got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m5-check-errors",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Count label errors",
+    "prompt": "Read two equally long strings on separate lines, actual then predicted package codes, one character per package. Print the integer number of mismatched positions.",
+    "hints": [
+      "Do repeated labels still count?",
+      "Compare characters by position."
+    ],
+    "explanation": "Each held-out package contributes one comparison. Comparing sets loses both order and repetition.",
+    "language": "python",
+    "starter_code": "truth = input()\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "stdout": "2" },
+        "stdin": "ABBC\nADBD\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "0" },
+        "stdin": "A\nA\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "stdout": "2" },
+        "stdin": "ABA\nBAA\n",
+        "compare": "trimmed"
+      }
+    ]
+  }
+]

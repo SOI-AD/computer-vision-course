@@ -1,0 +1,40 @@
+{
+  "description": "Drag the light away from the block.",
+  "alt": "A lamp casts a shadow beyond a rectangular block on the workshop floor.",
+  "height": 280,
+  "guess": {
+    "question": "Moving the lamp left does what to the shadow on the right?",
+    "options": [
+      { "text": "Extends it", "correct": true },
+      { "text": "Shortens it" }
+    ],
+    "after": "Drag the light away from the block."
+  },
+  "inputs": [
+    { "id": "u", "label": "Lamp position", "min": 70, "max": 240, "step": 10, "value": 170 }
+  ],
+  "shapes": [
+    { "kind": "line", "x1": 40, "y1": 235, "x2": 600, "y2": 235, "stroke": "grey", "width": 4 },
+    { "kind": "line", "x1": 325, "y1": 230, "x2": "end", "y2": 230, "stroke": "dark", "width": 10 },
+    { "kind": "line", "x1": "u", "y1": 35, "x2": "end", "y2": 235, "stroke": "yellow", "width": 3 },
+    { "kind": "rect", "x": 265, "y": 155, "w": 60, "h": 80, "fill": "teal" },
+    {
+      "kind": "object",
+      "name": "bulb",
+      "x": "u",
+      "y": 54,
+      "h": 40,
+      "drag": { "x": "u" }
+    },
+    { "kind": "object", "name": "robot", "x": 560, "y": 235, "h": 85 }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Shadow beyond edge", "formula": "end-325", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "The block stays 80 units high." }
+  ],
+  "values": [
+    { "id": "end", "formula": "325+(325-u)*80/120" }
+  ]
+}

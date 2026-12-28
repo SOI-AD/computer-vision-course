@@ -1,0 +1,7 @@
+{
+  "question": "Two errors are −3 and 3. What is their absolute cost?",
+  "options": [
+    { "id": "a", "text": "0", "why": "That is the signed sum." },
+    { "id": "b", "text": "6", "why": "Each contributes three.", "correct": true }
+  ]
+}

@@ -1,0 +1,533 @@
+[
+  {
+    "id": "m2-patch",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Patch or glare?",
+    "prompt": "Read each row as five pixels from left to right. Numbers near 200 are bright and numbers near 10 are dark. Which row shows two bright bars with a dark gap between them?",
+    "hints": [
+      "Mark the bright pixels in each row.",
+      "Bright pixels next to each other form one group. Count the groups."
+    ],
+    "explanation": "The readings 210 and 205 have a dark pixel of 12 between them. Three bright pixels together would form a single wide patch of glare.",
+    "options": [
+      { "id": "a", "text": "10 210 205 205 9", "explanation": "This is one broad peak." },
+      { "id": "b", "text": "10 210 12 205 9", "explanation": "Two peaks enclose a dark gap." },
+      { "id": "c", "text": "10 12 210 11 9", "explanation": "Only one bright sample appears." }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "m2-jump",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Leaving the stripe",
+    "prompt": "The camera moves from the stripe to the floor. What number does Python print? Include the sign if the result is negative.",
+    "hints": [
+      "Which reading is at index 0?",
+      "Replace each list lookup with its value. Keep the subtraction in the order shown."
+    ],
+    "explanation": "The new reading is 40, so the change is `40 - 190 = -150`. Reversing the subtraction would describe moving onto the stripe.",
+    "language": "python",
+    "code": "row = [190, 40]\nprint(row[1] - row[0])",
+    "expected_output": "-150"
+  },
+  {
+    "id": "m2-edge",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Edge strength",
+    "prompt": "Read two brightness values, one integer per line. The starter reads the first one. Print one integer showing how far apart the values are. For example, 80 then 50 should give 30.",
+    "hints": [
+      "What should happen if you swap the readings?",
+      "Read the second value with `int(input())`. Use `abs` to find the size of the change."
+    ],
+    "explanation": "The absolute difference gives the same strength in either direction. Subtracting alone can give a negative number when the image gets darker.",
+    "language": "python",
+    "starter_code": "a = int(input())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "stdout": "45" },
+        "stdin": "15\n60\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "0" },
+        "stdin": "9\n9\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "stdout": "58" },
+        "stdin": "70\n12\n",
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "m2-mask",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Include the cutoff",
+    "prompt": "Fill the gap with one Python comparison operator. The label should be 1 when the pixel is as bright as the cutoff or brighter. Otherwise it should be 0.",
+    "hints": [
+      "Test equality first.",
+      "Then try a higher value."
+    ],
+    "explanation": "Greater than or equal includes the boundary. Strict comparison excludes it.",
+    "template": "label = int(value {{term}} cutoff)",
+    "blanks": [
+      { "id": "term", "accepted": [ ">=" ], "case_sensitive": true, "explanation": "Greater than or equal includes the boundary. Strict comparison excludes it." }
+    ]
+  },
+  {
+    "id": "m2-line",
+    "type": "debugging",
+    "version": 1,
+    "title": "Upright stripe",
+    "prompt": "Fix `vertical(points, column)`. Each point is `(x, y)`, meaning (column, row). Return a list of the points in the requested column. Keep their original order. The current code picks a row instead.",
+    "hints": [
+      "Sketch the points (4, 1) and (4, 6). What stays the same?",
+      "Look at the `if` line. Which part of the point is the column number?"
+    ],
+    "explanation": "Vertical lines share a column. Comparing the row selects a horizontal line.",
+    "language": "python",
+    "starter_code": "def vertical(points, column):\n    out = []\n    for x,y in points:\n        if y == column:\n            out.append((x,y))\n    return out\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = vertical([(1,2),(3,2)],1)\nassert got == [(1,2)], \"vertical([(1,2),(3,2)],1) expected [(1,2)], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = vertical([],0)\nassert got == [], \"vertical([],0) expected [], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = vertical([(0,3),(3,0)],3)\nassert got == [(3,0)], \"vertical([(0,3),(3,0)],3) expected [(3,0)], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m2-shape",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Tall enough?",
+    "prompt": "Write `shape(width, height)` for a patch with positive width and height in pixels.\n\n- Return `'stripe'` if the height is at least twice the width.\n- Return `'glare'` in every other case.",
+    "hints": [
+      "For a width of 4 pixels, how tall must the patch be?",
+      "Compare the height with twice the width. Remember that exactly twice as tall qualifies."
+    ],
+    "explanation": "A patch 4 pixels wide and 8 high qualifies because it reaches the minimum height. A strict greater-than test would reject that patch.",
+    "language": "python",
+    "starter_code": "def shape(width, height):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = shape(2,7)\nassert got == 'stripe', \"shape(2,7) expected 'stripe', got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = shape(3,6)\nassert got == 'stripe', \"shape(3,6) expected 'stripe', got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = shape(7,2)\nassert got == 'glare', \"shape(7,2) expected 'glare', got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m2-box",
+    "type": "project-step",
+    "version": 1,
+    "title": "Locate the marker",
+    "prompt": "Keep the three lines of output from the previous step. Add code below your work in `main.py`. Each corrected picture contains at most one bright rectangle.\n\nStart with `left`, then repeat for `right`.\n\n1. Make a mask with the same rows and columns. Use 1 for brightness above 150 and 0 otherwise. Print the whole mask as a list of lists on one line.\n2. Find the top left and bottom right pixels marked 1. Count from zero. Print their coordinates as one tuple `(xmin, ymin, xmax, ymax)` on the next line. Include both end pixels.\n3. Save the tuple as `lb` for `left` or `rb` for `right`. If the mask has no ones, print `missing` instead of the tuple and save `None`.\n\nCheck for seven lines in all. The last four should be the left mask, left box or warning, right mask and right box or warning.",
+    "hints": [
+      "Try one row first. What labels do 149, 150 and 151 get?",
+      "Read `grid[y][x]` with row `y` first. For every 1, save its column in one list and its row in another.",
+      "Check for an empty list before using `min` and `max`. A helper function can print the mask and result, then return the box or `None`."
+    ],
+    "explanation": "The smallest column and row give the top left corner. The largest give the bottom right. Reading the grid row first can make it easy to swap the coordinates when printing the box. Each corner needs its column first.",
+    "project": "dock-guide",
+    "step": 2,
+    "files": {},
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)" },
+        "stdin": "0\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "[[0, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n[[10, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n1\n[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nmissing\n[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nmissing" },
+        "stdin": "1\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "stdout": "[[10, 10, 10, 255, 200], [0, 10, 10, 255, 230]]\n[[10, 255, 200, 10, 10], [10, 255, 230, 10, 10]]\n2\n[[0, 0, 0, 1, 1], [0, 0, 0, 1, 1]]\n(3, 0, 4, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)" },
+        "stdin": "2\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "Independent motion",
+        "stdin": "3\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t5",
+        "name": "Unmeasured approach",
+        "stdin": "4\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t6",
+        "name": "Closer obstacle",
+        "stdin": "5\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t7",
+        "name": "Unfamiliar paint",
+        "stdin": "6\n",
+        "expected": { "stdout": "[[10, 10, 175, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 175, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t8",
+        "name": "Other dock",
+        "stdin": "7\n",
+        "expected": { "stdout": "[[10, 10, 255, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 255, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)" },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "m2-energy",
+    "type": "debugging",
+    "version": 1,
+    "title": "One fence per pair",
+    "prompt": "Fix `boundary(bits)`. The list contains zeros and ones. Return the number of times the label changes as you read from left to right. For example, `[0, 0, 1]` has one change.",
+    "hints": [
+      "How many neighbouring pairs are there in a list of two labels?",
+      "The loop visits each pair once. Check how much it adds when the labels differ."
+    ],
+    "explanation": "Each change counts once. Adding two counts both pixels even though they share one boundary.",
+    "language": "python",
+    "starter_code": "def boundary(bits):\n    cost = 0\n    for i in range(1,len(bits)):\n        if bits[i] != bits[i-1]:\n            cost += 2\n    return cost\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = boundary([1,1,0,1])\nassert got == 2, \"boundary([1,1,0,1]) expected 2, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = boundary([])\nassert got == 0, \"boundary([]) expected 0, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = boundary([1,0])\nassert got == 1, \"boundary([1,0]) expected 1, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m2-glare",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Reject the glint",
+    "prompt": "Write `rank(labels, masks, penalty)` to choose a mask that removes glare without changing too many labels. `labels` is the original row of zeros and ones. `masks` contains one or more possible rows of the same length.\n\nScore each mask in two ways.\n\n- Add 1 for each position where the mask differs from `labels`.\n- Add `penalty` each time two neighbours in the mask differ.\n\nReturn the index of the lowest total, counting from zero. If scores tie, return the first winning index.",
+    "hints": [
+      "Try scoring one row by hand. Which comparisons use two rows? Which stay within one row?",
+      "With labels `[0, 1, 0, 0]`, the mask `[0, 0, 0, 0]` has one mismatch and no changes. Keeping the original row gives zero mismatches and two changes.",
+      "Save the totals in order. The list method `index` finds the first occurrence of a value."
+    ],
+    "explanation": "A small bright spot can add two boundaries. Removing it costs one changed label, which can be cheaper than keeping both boundaries. Returning the lowest score itself would give the cost instead of the mask's position.",
+    "language": "python",
+    "starter_code": "def rank(labels, masks, penalty):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = rank([1,0,1],[[1,0,1],[1,1,1]],2)\nassert got == 1, \"rank([1,0,1],[[1,0,1],[1,1,1]],2) expected 1, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = rank([0],[[0],[0]],1)\nassert got == 0, \"rank([0],[[0],[0]],1) expected 0, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = rank([1,0],[[1,0],[1,1]],0)\nassert got == 0, \"rank([1,0],[[1,0],[1,1]],0) expected 0, got \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "One cut versus a mismatch",
+        "expected": { "exit_code": 0 },
+        "check": "got = rank([0,1,1],[[0,1,1],[1,1,1]],1)\nassert got == 0, \"rank([0,1,1],[[0,1,1],[1,1,1]],1) expected 0, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m2-stripe",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Two sides of a stripe",
+    "prompt": "Write `stripe(row)` to find one bright stripe with a visible dark pixel on each side.\n\n1. Number the original columns from zero. Skip the first and last columns as centres because each centre needs two neighbours.\n2. At each centre, add the left, middle and right readings. Divide by 3 using `//` to round down. A result above 100 is bright. All other results are dark.\n3. Look for exactly one unbroken group of bright centres with a dark centre on each side. Return `(first, last)` using the original column numbers of the first and last bright centres. Return `None` in every other case.",
+    "hints": [
+      "Write the column numbers above the row. Which numbers still have a reading on both sides?",
+      "For `[0, 0, 210, 210, 0, 0]`, the averages are 70, 140, 140 and 70 at columns 1 through 4. Keep the original numbers as you record bright centres.",
+      "Check that your bright list has entries and leaves room for dark centres at both ends. A group without gaps has `last - first + 1` entries."
+    ],
+    "explanation": "The first average belongs to column 1. Starting again at column 0 shifts the answer left. A bright group that reaches the first or last average has only one or zero visible dark sides.",
+    "language": "python",
+    "starter_code": "def stripe(row):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = stripe([0,0,180,180,0,0])\nassert got == (2,3), \"stripe([0,0,180,180,0,0]) expected (2,3), got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = stripe([0,0])\nassert got == None, \"stripe([0,0]) expected None, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = stripe([180,180,0,0])\nassert got == None, \"stripe([180,180,0,0]) expected None, got \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Second boundary",
+        "expected": { "exit_code": 0 },
+        "check": "got = stripe([0,0,180,180,0,0,180,180,0,0])\nassert got == None, \"stripe([0,0,180,180,0,0,180,180,0,0]) expected None, got \" + repr(got)\n"
+      },
+      {
+        "id": "t5",
+        "name": "A single glint fades",
+        "expected": { "exit_code": 0 },
+        "check": "got = stripe([0,0,245,0,0])\nassert got == None, \"stripe([0,0,245,0,0]) expected None, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m2-check-seam",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Seam evidence",
+    "prompt": "A narrow dark seam crosses bright cloth. Which patch across its width shows both edges?",
+    "hints": [
+      "Find the dark thread.",
+      "Look for bright cloth on both sides."
+    ],
+    "explanation": "The dip and recovery locate both sides. A single change shows only one boundary.",
+    "options": [
+      { "id": "a", "text": "180 25 25", "explanation": "There is no recovery." },
+      { "id": "b", "text": "25 180 25", "explanation": "This thread is bright." },
+      { "id": "c", "text": "180 25 180", "explanation": "Both sides are visible." }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "m2-check-thread",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Thread transition",
+    "prompt": "What does this Python program print?",
+    "hints": [
+      "Start at index one.",
+      "Measure the last change without sign."
+    ],
+    "explanation": "The fall has magnitude 46. Using the first pair gives the wrong boundary.",
+    "language": "python",
+    "code": "thread = [21, 91, 45]\nprint(abs(thread[2]-thread[1]))",
+    "expected_output": "46"
+  },
+  {
+    "id": "m2-check-merge",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Merge two swatches",
+    "prompt": "Two pieces of cloth can join if their combined brightness spread is at most `tolerance`. The list `block` contains readings from both pieces. Fill in one Python comparison operator.",
+    "hints": [
+      "Would a flat block pass?",
+      "Include the largest permitted spread."
+    ],
+    "explanation": "The maximum permitted spread is inclusive. A strict inequality rejects the limit.",
+    "template": "merge = max(block) - min(block) {{term}} tolerance",
+    "blanks": [
+      { "id": "term", "accepted": [ "<=" ], "case_sensitive": true, "explanation": "The maximum permitted spread is inclusive. A strict inequality rejects the limit." }
+    ]
+  },
+  {
+    "id": "m2-check-loop",
+    "type": "ordering",
+    "version": 1,
+    "title": "Trace the tear",
+    "prompt": "You want a smooth outline that follows the edge of a tear in cloth. Put the steps for moving the outline once in order. A move costs more if it misses the edge or makes a sharp bend.",
+    "hints": [
+      "What defines the candidates?",
+      "Choose only after scoring."
+    ],
+    "explanation": "Each move depends on the current loop. Moving before scoring ignores the smoothness penalty.",
+    "items": [
+      { "id": "b", "text": "List nearby moves of that loop" },
+      { "id": "d", "text": "Apply the lowest cost move" },
+      { "id": "a", "text": "Draw the initial loop" },
+      { "id": "c", "text": "Score each listed move for edge fit and smoothness" }
+    ],
+    "correct_order": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  {
+    "id": "m2-check-stitch",
+    "type": "debugging",
+    "version": 1,
+    "title": "Broken stitch",
+    "prompt": "Fix `on_seam(point, row)`. A stitch is a point `(x, y)`. Return `True` if it lies on the requested horizontal row and `False` otherwise.",
+    "hints": [
+      "Sketch a level seam.",
+      "Check which coordinate measures height."
+    ],
+    "explanation": "The second component gives the row. The first locates a stitch along that row.",
+    "language": "python",
+    "starter_code": "def on_seam(point, row):\n    return point[0] == row\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = on_seam((3,5),5)\nassert got == True, \"on_seam((3,5),5) expected True, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = on_seam((0,0),0)\nassert got == True, \"on_seam((0,0),0) expected True, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = on_seam((5,3),5)\nassert got == False, \"on_seam((5,3),5) expected False, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m2-check-support",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Seam support",
+    "prompt": "Write `support(points, column, tolerance)`. Each point `(x, y)` marks a stitch. Count stitches within `tolerance` columns of the seam at `column`, on either side. Include stitches exactly at the limit. The tolerance is zero or greater. Return the count as an integer.",
+    "hints": [
+      "Look on both sides.",
+      "Compare absolute distance with the allowed width."
+    ],
+    "explanation": "Both boundary columns qualify. A signed test admits distant samples on one side.",
+    "language": "python",
+    "starter_code": "def support(points, column, tolerance):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = support([(1,0),(3,1),(6,1)],2,1)\nassert got == 2, \"support([(1,0),(3,1),(6,1)],2,1) expected 2, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = support([],0,0)\nassert got == 0, \"support([],0,0) expected 0, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = support([(0,5),(5,1)],5,0)\nassert got == 1, \"support([(0,5),(5,1)],5,0) expected 1, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m2-check-defect",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Name the fabric flaw",
+    "prompt": "Write `defect(grid)` for a cloth image. Each inner list is one row. Find all pixels with brightness below 40.\n\n- If there are none, return `'clear'`.\n- Otherwise, imagine the smallest box around all the dark pixels. Count its rows and columns, including both ends.\n- Return `'tear'` if the box is taller than it is wide. Otherwise return `'spot'`.",
+    "hints": [
+      "Which rows and columns contain dark pixels?",
+      "Check whether you found any dark pixels before finding the smallest and largest coordinates."
+    ],
+    "explanation": "The number of rows gives the height and the number of columns gives the width. A square counts as a spot because its height equals its width. Using a test that includes equality for a tear would mislabel squares.",
+    "language": "python",
+    "starter_code": "def defect(grid):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = defect([[5,90],[4,70]])\nassert got == 'tear', \"defect([[5,90],[4,70]]) expected 'tear', got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = defect([[40]])\nassert got == 'clear', \"defect([[40]]) expected 'clear', got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = defect([[0,0]])\nassert got == 'spot', \"defect([[0,0]]) expected 'spot', got \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Second boundary",
+        "expected": { "exit_code": 0 },
+        "check": "got = defect([[2]])\nassert got == 'spot', \"defect([[2]]) expected 'spot', got \" + repr(got)\n"
+      }
+    ]
+  }
+]

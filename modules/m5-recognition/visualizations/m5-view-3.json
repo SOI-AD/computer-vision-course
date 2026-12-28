@@ -1,0 +1,9 @@
+{
+  "description": "Choose a direction between 0 and 8 degrees.",
+  "layout": "cards",
+  "parts": [
+    { "id": "v0", "label": "2 degrees", "detail": "Weights are 0.75 for the first ray and 0.25 for the second." },
+    { "id": "v1", "label": "4 degrees", "detail": "Equal distances give equal weights." },
+    { "id": "v2", "label": "8 degrees", "detail": "Use the second captured direction directly." }
+  ]
+}

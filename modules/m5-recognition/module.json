@@ -1,0 +1,47 @@
+{
+  "id": "m5-recognition",
+  "title": "Image-based rendering and recognition",
+  "order": 5,
+  "difficulty": "intermediate",
+  "skills": [
+    "render-view",
+    "test-recognition"
+  ],
+  "prerequisites": [
+    "m4-reconstruction"
+  ],
+  "description": "The robot must identify its assigned dock from an unfamiliar angle even when a cart hides part of the marker.",
+  "estimated_minutes": 540,
+  "xp_reward": 100,
+  "learning_objectives": [
+    "Render a depth-aware preview from calibrated frames",
+    "Evaluate dock identity and flag uncertain decisions"
+  ],
+  "levels": [
+    {
+      "activity": "m5-hidden",
+      "primary_skill": "render-view",
+      "practice_rating": 1000,
+      "story": {
+        "title": "Behind the cart",
+        "scenario": "The robot must identify its assigned dock from an unfamiliar angle even when a cart hides part of the marker.",
+        "context": "The final report adds a text preview, a dock identity or unknown label, a decision to wait or approach in simulation and held-out error counts.",
+        "task": "Choose the visible stripe from an intermediate camera position."
+      },
+      "learn": "learn/01-hidden.md"
+    },
+    { "activity": "m5-blend", "primary_skill": "render-view", "practice_rating": 1100, "learn": "learn/02-blend.md" },
+    { "activity": "m5-shift", "primary_skill": "render-view", "practice_rating": 1200, "learn": "learn/03-shift.md" },
+    { "activity": "m5-identity", "primary_skill": "test-recognition", "practice_rating": 1200, "learn": "learn/04-identity.md" },
+    { "activity": "m5-occlusion", "primary_skill": "render-view", "practice_rating": 1300, "learn": "learn/05-occlusion.md" },
+    { "activity": "m5-match", "primary_skill": "test-recognition", "practice_rating": 1400, "learn": "learn/06-match.md" },
+    { "activity": "m5-decision", "primary_skill": "render-view", "practice_rating": 1450, "learn": "learn/07-decision.md" },
+    { "activity": "m5-leak", "primary_skill": "test-recognition", "practice_rating": 1500, "learn": "learn/07-leak.md" },
+    { "activity": "m5-audit", "primary_skill": "test-recognition", "practice_rating": 1700, "learn": "learn/08-audit.md" },
+    { "activity": "m5-preview", "primary_skill": "render-view", "practice_rating": 1800 }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": { "minimum_assessment_score": 60, "required_activities": [ "m5-shift", "m5-occlusion", "m5-match", "m5-decision", "m5-leak", "m5-audit", "m5-preview" ] }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "m3-checkpoint",
+  "title": "Feature-based alignment and motion estimation checkpoint",
+  "description": "Register sports footage and isolate player movement.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 26,
+  "shuffle_questions": true,
+  "questions": [
+    { "activity_id": "m3-check-field", "points": 10, "required": false },
+    { "activity_id": "m3-check-project", "points": 10, "required": false },
+    { "activity_id": "m3-check-player", "points": 10, "required": false },
+    { "activity_id": "m3-check-sequence", "points": 10, "required": false },
+    { "activity_id": "m3-check-pose", "points": 20, "required": true },
+    { "activity_id": "m3-check-fit", "points": 20, "required": true },
+    { "activity_id": "m3-check-runner", "points": 20, "required": true }
+  ]
+}

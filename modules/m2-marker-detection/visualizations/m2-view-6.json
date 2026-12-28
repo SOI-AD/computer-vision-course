@@ -1,0 +1,11 @@
+{
+  "description": "The first three values are shown. Move 2 to 3 to test sensitivity, then restore it.",
+  "x": { "label": "Brightness", "min": 0, "max": 12 },
+  "y": { "label": "Display row", "min": 0, "max": 12 },
+  "model": "mean",
+  "points": [
+    { "id": "p0", "x": 2, "y": 5 },
+    { "id": "p1", "x": 4, "y": 5 },
+    { "id": "p2", "x": 6, "y": 5 }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Compare the two pairs at the same average.",
+  "versions": [
+    { "id": "v0", "label": "Scratch boundary", "output": "Average = (30 + 50) / 2 = 40\nDetail = (30 − 50) / 2 = −10", "note": "30 and 50 give detail −10. The change is local." },
+    { "id": "v1", "label": "Shadow interior", "output": "Average = (40 + 40) / 2 = 40\nDetail = (40 − 40) / 2 = 0", "note": "40 and 40 give detail zero. Both samples are equally dim." }
+  ]
+}

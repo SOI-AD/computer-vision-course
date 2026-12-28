@@ -1,0 +1,37 @@
+{
+  "description": "Raise the light level until both bands match.",
+  "alt": "A hanging bulb illuminates two vertical stripes beside a robot.",
+  "height": 280,
+  "guess": {
+    "question": "Will more light always improve contrast?",
+    "options": [
+      { "text": "No, the bands can merge", "correct": true },
+      { "text": "Yes, they always separate" }
+    ],
+    "after": "Raise the light level until both bands match."
+  },
+  "inputs": [
+    { "id": "u", "label": "Light level", "min": 1, "max": 6, "step": 1, "value": 2 }
+  ],
+  "shapes": [
+    { "kind": "object", "name": "robot", "x": 110, "y": 232, "h": 120 },
+    { "kind": "object", "name": "bulb", "x": 320, "y": "110-10*u", "h": 44 },
+    { "kind": "line", "x1": 320, "y1": "110-10*u", "x2": 250, "y2": 140, "stroke": "yellow", "width": 3 },
+    { "kind": "line", "x1": 320, "y1": "110-10*u", "x2": 390, "y2": 140, "stroke": "yellow", "width": 3 },
+    { "kind": "rect", "x": 210, "y": 130, "w": 220, "h": 120, "fill": "navy" },
+    { "kind": "rect", "x": 220, "y": 140, "w": 95, "h": 100, "fill": "teal", "shade": "a/255" },
+    { "kind": "rect", "x": 325, "y": 140, "w": 95, "h": 100, "fill": "teal", "shade": "b/255" },
+    { "kind": "object", "name": "camera", "x": 533, "y": 217, "h": 56 }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Left", "formula": "a", "decimals": 2 },
+    { "id": "out1", "label": "Right", "formula": "b", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "Compare the stored readings at each setting." }
+  ],
+  "values": [
+    { "id": "a", "formula": "min(255,50*u)" },
+    { "id": "b", "formula": "min(255,80*u)" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Slide the right column towards 20.",
+  "alt": "Two camera rays intersect above a fixed baseline.",
+  "height": 280,
+  "guess": {
+    "question": "As disparity shrinks, what happens to depth?",
+    "options": [
+      { "text": "It grows", "correct": true },
+      { "text": "It shrinks" }
+    ],
+    "after": "Slide the right column towards 20."
+  },
+  "inputs": [
+    { "id": "u", "label": "Right column", "min": 12, "max": 18, "step": 1, "value": 15 }
+  ],
+  "shapes": [
+    { "kind": "line", "x1": 260, "y1": 235, "x2": 380, "y2": 235, "stroke": "navy", "width": 3 },
+    { "kind": "line", "x1": 260, "y1": 235, "x2": 260, "y2": "235-z", "stroke": "teal", "width": 3 },
+    { "kind": "line", "x1": 380, "y1": 235, "x2": 260, "y2": "235-z", "stroke": "blue", "width": 3 },
+    { "kind": "object", "name": "camera", "x": 260, "y": 259, "h": 40 },
+    { "kind": "object", "name": "camera", "x": 380, "y": 259, "h": 40 },
+    { "kind": "circle", "x": 260, "y": "235-z", "r": 8, "fill": "orange" }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Disparity", "formula": "20-u", "decimals": 2 },
+    { "id": "out1", "label": "Relative depth", "formula": "z", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "Long range makes a small column error matter more." }
+  ],
+  "values": [
+    { "id": "z", "formula": "400/(20-u)" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "description": "Find the whole interval of minimum cost.",
+  "alt": "Two rising bars stand beside fixed target ticks.",
+  "height": 280,
+  "guess": {
+    "question": "Is there only one best offset?",
+    "options": [
+      { "text": "Only the midpoint wins" },
+      { "text": "Several offsets tie", "correct": true }
+    ],
+    "after": "Find the whole interval of minimum cost."
+  },
+  "inputs": [
+    { "id": "u", "label": "Offset", "min": 0, "max": 10, "step": 1, "value": 1 }
+  ],
+  "shapes": [
+    { "kind": "line", "x1": 100, "y1": 245, "x2": 540, "y2": 245, "stroke": "navy", "width": 3 },
+    { "kind": "rect", "x": 160, "y": "245-3*(30+u)", "w": 95, "h": "3*(30+u)", "fill": "teal" },
+    { "kind": "rect", "x": 380, "y": "245-3*(60+u)", "w": 95, "h": "3*(60+u)", "fill": "blue" },
+    { "kind": "line", "x1": 140, "y1": 143, "x2": 275, "y2": 143, "stroke": "orange", "width": 5 },
+    { "kind": "line", "x1": 360, "y1": 41, "x2": 495, "y2": 41, "stroke": "orange", "width": 5 }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "Total error", "formula": "abs(u-4)+abs(u-8)", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "Orange ticks show the clean values." }
+  ]
+}

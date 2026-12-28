@@ -1,0 +1,18 @@
+{
+  "id": "m1-checkpoint",
+  "title": "Image formation and processing checkpoint",
+  "description": "Restore a scanned drawing and compare calibration choices.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 26,
+  "shuffle_questions": true,
+  "questions": [
+    { "activity_id": "m1-check-paper", "points": 10, "required": false },
+    { "activity_id": "m1-check-turn", "points": 10, "required": false },
+    { "activity_id": "m1-check-mask", "points": 10, "required": false },
+    { "activity_id": "m1-check-scales", "points": 10, "required": false },
+    { "activity_id": "m1-check-crop", "points": 20, "required": true },
+    { "activity_id": "m1-check-dust", "points": 20, "required": true },
+    { "activity_id": "m1-check-contrast", "points": 20, "required": true }
+  ]
+}

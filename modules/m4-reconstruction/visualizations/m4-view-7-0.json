@@ -1,0 +1,7 @@
+{
+  "question": "Intensity 0.2 at illumination 0.5 implies what albedo?",
+  "options": [
+    { "id": "a", "text": "0.1", "why": "Multiplication applies lighting again." },
+    { "id": "b", "text": "0.4", "why": "Divide by the illumination.", "correct": true }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Find the missing column. The average column in this frame is 9.",
+  "language": "python",
+  "code": "shape = (3, 4, 0)\nrow = (0, 1, 0)\nvalue = sum(a*b for a,b in zip(row, shape))\nprint(value + 9)",
+  "steps": [
+    { "lines": [ 1 ], "caption": "The three numbers give the position of one corner relative to the group centre." },
+    { "lines": [ 2 ], "caption": "The 1 selects the second number. The zeros ignore the others." },
+    { "lines": [ 3 ], "caption": "zip pairs the entries in order. The sum is 0 * 3 + 1 * 4 + 0 * 0 = 4." },
+    { "lines": [ 4 ], "caption": "Add the average column back. Python prints 13." }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "description": "Move the layers and count newly exposed blue cells.",
+  "alt": "Orange foreground cells cover part of a row of blue background samples.",
+  "height": 280,
+  "guess": {
+    "question": "Which layer moves farther per step?",
+    "options": [
+      { "text": "Blue" },
+      { "text": "Orange", "correct": true }
+    ],
+    "after": "Move the layers and count newly exposed blue cells."
+  },
+  "inputs": [
+    { "id": "u", "label": "Steps", "min": 0, "max": 2, "step": 1, "value": 0 }
+  ],
+  "shapes": [
+    { "kind": "rect", "x": 70, "y": 80, "w": 500, "h": 100, "fill": "grey" },
+    {
+      "kind": "rect",
+      "x": "171+50*k-50*u",
+      "y": 81,
+      "w": 48,
+      "h": 98,
+      "fill": "blue",
+      "repeat": [
+        { "id": "k", "count": 7 }
+      ]
+    },
+    {
+      "kind": "rect",
+      "x": "271+50*k-100*u",
+      "y": 81,
+      "w": 48,
+      "h": 98,
+      "fill": "orange",
+      "repeat": [
+        { "id": "k", "count": 3 }
+      ]
+    },
+    {
+      "kind": "line",
+      "x1": "70+50*k",
+      "y1": 80,
+      "x2": "70+50*k",
+      "y2": 180,
+      "stroke": "white",
+      "width": 2,
+      "repeat": [
+        { "id": "k", "count": 11 }
+      ]
+    },
+    { "kind": "text", "x": 320, "y": 220, "text": "Projected row", "fill": "ink", "size": 16 }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "First blue column before overlap", "formula": "2-u", "decimals": 2 },
+    { "id": "out1", "label": "First orange column", "formula": "4-2*u", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "Grey cells have no projected measurement." }
+  ]
+}

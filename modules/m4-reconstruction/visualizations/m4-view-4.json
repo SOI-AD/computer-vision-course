@@ -1,0 +1,57 @@
+{
+  "description": "Move the pixel and compare coordinates.",
+  "alt": "A pixel grid on the left corresponds to a side view of a camera on the right.",
+  "height": 280,
+  "guess": {
+    "question": "Changing row at fixed depth moves the side point in which direction?",
+    "options": [
+      { "text": "Vertically", "correct": true },
+      { "text": "Farther forward" }
+    ],
+    "after": "Move the pixel and compare coordinates."
+  },
+  "inputs": [
+    { "id": "u", "label": "Row", "min": 0, "max": 4, "step": 1, "value": 1 },
+    { "id": "v", "label": "Column", "min": 0, "max": 6, "step": 1, "value": 5 }
+  ],
+  "shapes": [
+    {
+      "kind": "line",
+      "x1": "46+32*k",
+      "y1": 60,
+      "x2": "46+32*k",
+      "y2": 220,
+      "stroke": "grey",
+      "width": 1,
+      "repeat": [
+        { "id": "k", "count": 8 }
+      ]
+    },
+    {
+      "kind": "line",
+      "x1": 46,
+      "y1": "60+32*k",
+      "x2": 270,
+      "y2": "60+32*k",
+      "stroke": "grey",
+      "width": 1,
+      "repeat": [
+        { "id": "k", "count": 6 }
+      ]
+    },
+    { "kind": "circle", "x": "62+32*v", "y": "76+32*u", "r": 10, "fill": "orange" },
+    { "kind": "line", "x1": 365, "y1": 140, "x2": 580, "y2": 140, "stroke": "grey", "width": 3 },
+    { "kind": "line", "x1": 365, "y1": 140, "x2": 530, "y2": "76+32*u", "stroke": "teal", "width": 3 },
+    { "kind": "object", "name": "camera", "x": 350, "y": 160, "h": 42 },
+    { "kind": "circle", "x": 530, "y": "76+32*u", "r": 9, "fill": "orange" },
+    { "kind": "text", "x": 465, "y": 34, "text": "Side view", "fill": "ink", "size": 16 }
+  ],
+  "outputs": [
+    { "id": "out0", "label": "X metres", "formula": "(v-3)/2", "decimals": 2 },
+    { "id": "out1", "label": "Y metres", "formula": "(u-2)/2", "decimals": 2 },
+    { "id": "out2", "label": "Z metres", "formula": "2", "decimals": 2 }
+  ],
+  "messages": [
+    { "when": "1", "text": "One row represents half a metre here." }
+  ]
+}

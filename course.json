@@ -1,0 +1,138 @@
+{
+  "description": "Use small camera grids to guide a simulated campus robot toward its assigned dock.",
+  "id": "computer-vision",
+  "kind": "project",
+  "language": "en",
+  "modules": [
+    {
+      "id": "m1-image-formation",
+      "order": 1,
+      "path": "modules/m1-image-formation"
+    },
+    {
+      "id": "m2-marker-detection",
+      "order": 2,
+      "path": "modules/m2-marker-detection"
+    },
+    {
+      "id": "m3-motion",
+      "order": 3,
+      "path": "modules/m3-motion"
+    },
+    {
+      "id": "m4-reconstruction",
+      "order": 4,
+      "path": "modules/m4-reconstruction"
+    },
+    {
+      "id": "m5-recognition",
+      "order": 5,
+      "path": "modules/m5-recognition"
+    }
+  ],
+  "outcome": "Build and test a Python program that corrects stereo frames, locates and tracks a marker, reconstructs the approach in 3D and identifies the dock from a new view.",
+  "placement": {
+    "questions": [
+      {
+        "activity": "m1-exposure",
+        "module": "m1-image-formation"
+      },
+      {
+        "activity": "m1-corner",
+        "module": "m1-image-formation"
+      },
+      {
+        "activity": "m1-weights",
+        "module": "m1-image-formation"
+      },
+      {
+        "activity": "m2-patch",
+        "module": "m2-marker-detection"
+      },
+      {
+        "activity": "m2-jump",
+        "module": "m2-marker-detection"
+      },
+      {
+        "activity": "m2-mask",
+        "module": "m2-marker-detection"
+      },
+      {
+        "activity": "m3-anchor",
+        "module": "m3-motion"
+      },
+      {
+        "activity": "m3-offset",
+        "module": "m3-motion"
+      },
+      {
+        "activity": "m3-flow",
+        "module": "m3-motion"
+      },
+      {
+        "activity": "m4-cue",
+        "module": "m4-reconstruction"
+      },
+      {
+        "activity": "m4-range",
+        "module": "m4-reconstruction"
+      },
+      {
+        "activity": "m4-voxel",
+        "module": "m4-reconstruction"
+      }
+    ]
+  },
+  "project": {
+    "entry": "main.py",
+    "id": "dock-guide",
+    "language": "python",
+    "summary": "A Python program prints a docking report from short synthetic stereo sequences and explains when the robot should wait.",
+    "title": "Robot Dock Guide"
+  },
+  "skills": [
+    {
+      "id": "map-pixels",
+      "title": "I can predict a pixel's position and brightness"
+    },
+    {
+      "id": "filter-image",
+      "title": "I can filter noise while preserving an edge"
+    },
+    {
+      "id": "find-features",
+      "title": "I can locate a candidate marker using patches, edges and lines"
+    },
+    {
+      "id": "segment-marker",
+      "title": "I can separate regions and classify a marker by shape"
+    },
+    {
+      "id": "align-views",
+      "title": "I can align matched points and measure the remaining error"
+    },
+    {
+      "id": "estimate-motion",
+      "title": "I can distinguish camera motion from an independently moving object"
+    },
+    {
+      "id": "recover-depth",
+      "title": "I can estimate depth from calibrated views and reject invalid matches"
+    },
+    {
+      "id": "build-model",
+      "title": "I can turn depth samples into a 3D model and check its coverage"
+    },
+    {
+      "id": "render-view",
+      "title": "I can synthesize a new viewpoint and mark hidden or missing pixels"
+    },
+    {
+      "id": "test-recognition",
+      "title": "I can classify a detected object and measure errors on unseen examples"
+    }
+  ],
+  "subject": "Computer vision",
+  "title": "Computer Vision",
+  "version": "1.0.0"
+}

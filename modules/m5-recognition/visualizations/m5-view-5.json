@@ -1,0 +1,17 @@
+{
+  "description": "Which question does each result answer?",
+  "groups": [
+    { "id": "loc", "label": "Location" },
+    { "id": "kind", "label": "Category" },
+    { "id": "id", "label": "Instance" },
+    { "id": "weak", "label": "Context only" }
+  ],
+  "items": [
+    { "id": "s0", "text": "Box at columns 5 to 9", "group": "loc", "why": "It gives a position." },
+    { "id": "s1", "text": "This is a cart", "group": "kind", "why": "It names a class." },
+    { "id": "s2", "text": "Dock Q7 matches its template", "group": "id", "why": "One particular unit matches." },
+    { "id": "s3", "text": "The drawn face matches icon K", "group": "id", "why": "The gallery entry is specific." },
+    { "id": "s4", "text": "A cable means we must be at Q7", "group": "weak", "why": "Many docks have cables." },
+    { "id": "s5", "text": "The outline is a face", "group": "kind", "why": "No individual is selected." }
+  ]
+}

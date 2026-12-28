@@ -1,0 +1,512 @@
+[
+  {
+    "id": "m3-anchor",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Choose anchors",
+    "prompt": "The robot takes two photos while a cart rolls past. Which pair would help you measure how far the floor shifted in the image?",
+    "hints": [
+      "Imagine stopping the camera while the cart keeps rolling.",
+      "Which two details would stay in the same place in the room?"
+    ],
+    "explanation": "Fixed bolts follow the background. A moving wheel adds independent motion.",
+    "options": [
+      { "id": "a", "text": "Two painted floor bolts", "explanation": "Both stay attached to the floor." },
+      { "id": "b", "text": "Two cart wheel hubs", "explanation": "Both travel across the floor." },
+      { "id": "c", "text": "One bolt and one wheel", "explanation": "The two can disagree." }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m3-offset",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Leftover motion",
+    "prompt": "A corner starts at column `old`. You predict a shift of 5 pixels right. The next photo shows it at column `seen`. What does the program print?",
+    "hints": [
+      "Work out the value inside the inner parentheses.",
+      "Is the corner left or right of your prediction?"
+    ],
+    "explanation": "You predicted column 13 and saw column 11. The residual is 11 - 13 = -2. The minus sign means the corner landed left of the prediction.",
+    "language": "python",
+    "code": "old, seen = 8, 11\nprint(seen - (old + 5))",
+    "expected_output": "-2"
+  },
+  {
+    "id": "m3-disparity",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Stereo separation",
+    "prompt": "Two cameras see the same corner on the same row. Read two integer columns, one per line. The left column comes first. Print one integer, the disparity in pixels. Use the left view as the reference and keep the sign.",
+    "hints": [
+      "The starter reads the first number. How will you read the second?",
+      "The result should be negative when the right column is larger."
+    ],
+    "explanation": "Subtract the right column from the left. For columns 2 and 7 the result is -5. Using abs would lose that sign.",
+    "language": "python",
+    "starter_code": "left = int(input())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "stdout": "3" },
+        "stdin": "8\n5\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "0" },
+        "stdin": "4\n4\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "stdout": "-5" },
+        "stdin": "2\n7\n",
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "m3-flow",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "A different layer",
+    "prompt": "`flow` is the measured shift and `floor` is the expected shift. Fill in one comparison operator so the flag is True only when the error size exceeds the allowed `tolerance`.",
+    "hints": [
+      "What happens at the edge of the allowed range?",
+      "An error exactly equal to the allowance must give False."
+    ],
+    "explanation": "Only larger errors qualify. Including equality raises extra warnings.",
+    "template": "flag = abs(flow - floor) {{term}} tolerance",
+    "blanks": [
+      { "id": "term", "accepted": [ ">" ], "case_sensitive": true, "explanation": "Only larger errors qualify. Including equality raises extra warnings." }
+    ]
+  },
+  {
+    "id": "m3-direction",
+    "type": "debugging",
+    "version": 1,
+    "title": "Forward mapping",
+    "prompt": "Fix `move(point, delta)`. The starting point is (x, y). The changes are (dx, dy), where positive means right or down. Return the new (x, y) tuple. The current code moves the point backwards.",
+    "hints": [
+      "Try a move of one column right with no change of row.",
+      "A negative dx already means left. Check what the current minus sign does to it."
+    ],
+    "explanation": "Add each change to its own coordinate. Starting at (5, 2) with changes (-2, 3) gives (3, 5).",
+    "language": "python",
+    "starter_code": "def move(point, delta):\n    x,y = point\n    dx,dy = delta\n    return x-dx,y-dy\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = move((4,3),(2,1))\nassert got == (6,4), \"move((4,3),(2,1)) expected (6,4), got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = move((0,0),(0,0))\nassert got == (0,0), \"move((0,0),(0,0)) expected (0,0), got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = move((5,2),(-2,3))\nassert got == (3,5), \"move((5,2),(-2,3)) expected (3,5), got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m3-layers",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Separate arrows",
+    "prompt": "Write `layers(floor, flow, tol)`. Both lists contain horizontal shifts in pixels.\n\n1. Find the median of `floor`, which always has an odd number of readings.\n2. For each shift in `flow`, record True if its distance from that median exceeds `tol`. Otherwise record False.\n3. Return the flags in the original order. An empty `flow` gives an empty list.",
+    "hints": [
+      "Which list gives you the reference? Which list must stay in order?",
+      "For a sorted list of odd length, the middle index is `len(floor) // 2`. Use abs to measure distance."
+    ],
+    "explanation": "With floor shifts [1, 8, 2], the median is 2. Shifts [2, 5, 0] are 0, 3 and 2 pixels away. An allowance of 1 gives [False, True, True].",
+    "language": "python",
+    "starter_code": "def layers(floor, flow, tol):\n    ordered = sorted(floor)\n    # Find the middle value in ordered.\n    flags = []\n    # Append one flag for each shift in flow.\n    return flags\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = layers([1,8,2],[2,5,0],1)\nassert got == [False,True,True], \"layers([1,8,2],[2,5,0],1) expected [False,True,True], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = layers([3],[],0)\nassert got == [], \"layers([3],[],0) expected [], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = layers([-2],[-3,-1,0],1)\nassert got == [False,False,True], \"layers([-2],[-3,-1,0],1) expected [False,False,True], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m3-tracks",
+    "type": "project-step",
+    "version": 1,
+    "title": "Track the dock",
+    "prompt": "Keep the report in `main.py`. Add two lines of output at the end. Use the existing `case` number to select readings from the lists below.\n\nIf either box is missing, use `matches = []` and `moving = None`. Skip straight to step 3.\n\n**1. Match corners across cameras.** The boxes `lb` and `rb` each store (min_x, min_y, max_x, max_y). Pair the top-left corners first, then the bottom-right corners. Save both pairs in a list called `matches`. Each entry is `(left_point, right_point, disparity)`. A point is (x, y). Disparity is left x minus right x.\n\n**2. Check motion over time.** Use only the left camera.\n\n- The marker's left edge was at `[1, None, 2, 1, 1, 1, 1, 1][case]` and is now at `lb[0]`.\n- A spot was at column 1 and is now at `[2, 1, 4, 4, 2, 2, 2, 2][case]`.\n\nFind each shift. Set `moving` to True if the shifts differ by more than 1 pixel, otherwise False.\n\n**3. Print the results.** Print `matches` first and `moving` on the next line in every case.",
+    "hints": [
+      "Start with the missing-box values. Which calculations are safe only when both boxes exist?",
+      "Use entries 0 and 1 of each box for the first point and 2 and 3 for the second. For motion, compare the two changes from earlier to now."
+    ],
+    "explanation": "In case 2 the top-left corners are (3, 0) and (1, 0), giving disparity 2. Over time the marker shifts by 1 and the spot by 3. Their difference is 2, so moving is True.",
+    "project": "dock-guide",
+    "step": 3,
+    "files": {},
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse" },
+        "stdin": "0\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "stdout": "[[0, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n[[10, 10, 10, 10, 10], [10, 10, 10, 10, 10]]\n1\n[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nmissing\n[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]\nmissing\n[]\nNone" },
+        "stdin": "1\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "stdout": "[[10, 10, 10, 255, 200], [0, 10, 10, 255, 230]]\n[[10, 255, 200, 10, 10], [10, 255, 230, 10, 10]]\n2\n[[0, 0, 0, 1, 1], [0, 0, 0, 1, 1]]\n(3, 0, 4, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((3, 0), (1, 0), 2), ((4, 1), (2, 1), 2)]\nTrue" },
+        "stdin": "2\n",
+        "compare": "trimmed"
+      },
+      {
+        "id": "t4",
+        "name": "Independent motion",
+        "stdin": "3\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nTrue" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t5",
+        "name": "Unmeasured approach",
+        "stdin": "4\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t6",
+        "name": "Closer obstacle",
+        "stdin": "5\n",
+        "expected": { "stdout": "[[10, 10, 200, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 200, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t7",
+        "name": "Unfamiliar paint",
+        "stdin": "6\n",
+        "expected": { "stdout": "[[10, 10, 175, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 175, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse" },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t8",
+        "name": "Other dock",
+        "stdin": "7\n",
+        "expected": { "stdout": "[[10, 10, 255, 200, 10], [10, 10, 230, 230, 10]]\n[[10, 255, 200, 10, 10], [10, 230, 230, 10, 10]]\n0\n[[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]]\n(2, 0, 3, 1)\n[[0, 1, 1, 0, 0], [0, 1, 1, 0, 0]]\n(1, 0, 2, 1)\n[((2, 0), (1, 0), 1), ((3, 1), (2, 1), 1)]\nFalse" },
+        "compare": "trimmed"
+      }
+    ]
+  },
+  {
+    "id": "m3-time",
+    "type": "debugging",
+    "version": 1,
+    "title": "The wrong instant",
+    "prompt": "Fix `motion(old_left, now_left, now_right)`. The inputs are column numbers for one corner. Return how far it moved in the left camera from the earlier photo to now. A leftward move should give a negative number.",
+    "hints": [
+      "Which camera took the earlier photo?",
+      "Changing only the right photo should leave your answer unchanged."
+    ],
+    "explanation": "Use now_left minus old_left. If the left column stays at 5, the shift is zero even if the right camera sees column 1.",
+    "language": "python",
+    "starter_code": "def motion(old_left, now_left, now_right):\n    return now_right-old_left\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = motion(3,9,7)\nassert got == 6, \"motion(3,9,7) expected 6, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = motion(5,5,1)\nassert got == 0, \"motion(5,5,1) expected 0, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = motion(8,2,2)\nassert got == -6, \"motion(8,2,2) expected -6, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m3-cart",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Crossing cart",
+    "prompt": "Write `cart(tracks, tol)`. Each track is (old_x, new_x, trusted). A 1 means a trusted floor mark and a 0 means another point.\n\n1. Find each horizontal shift. If no tracks are trusted, return `(None, [])`.\n2. Estimate the shared shift (`pan`) from the median of the trusted shifts. There will be an odd number of these.\n3. Check every shift, including trusted ones. Collect the indices of shifts more than `tol` pixels away from `pan`. Count from 0 and keep the input order.\n4. Return `(pan, indices)`.",
+    "hints": [
+      "Keep all shifts in order. Which ones also belong in the list used to estimate pan?",
+      "Sort only the trusted shifts. Loop over the original indices to check each distance from the median."
+    ],
+    "explanation": "For trusted shifts [2, 12, 2], the median is 2. With an allowance of 1, the shift of 12 still gets flagged. A trusted point can be a bad match.",
+    "language": "python",
+    "starter_code": "def cart(tracks, tol):\n    shifts = []\n    trusted_shifts = []\n    # Collect shifts and handle the case with no trusted marks.\n    pan = None\n    # Replace None with the median trusted shift.\n    indices = []\n    # Check every original index against pan.\n    return pan, indices\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = cart([(0,1,1),(2,6,0),(4,5,1),(3,5,1)],1)\nassert got == (1,[1]), \"cart([(0,1,1),(2,6,0),(4,5,1),(3,5,1)],1) expected (1,[1]), got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = cart([(1,8,0)],0)\nassert got == (None,[]), \"cart([(1,8,0)],0) expected (None,[]), got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = cart([(4,2,1),(4,1,0),(0,4,0)],1)\nassert got == (-2,[2]), \"cart([(4,2,1),(4,1,0),(0,4,0)],1) expected (-2,[2]), got \" + repr(got)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Unreliable floor outlier",
+        "expected": { "exit_code": 0 },
+        "check": "got = cart([(1,3,1),(0,12,1),(5,7,1),(0,0,0)],1)\nassert got == (2,[1,3]), \"cart([(1,3,1),(0,12,1),(5,7,1),(0,0,0)],1) expected (2,[1,3]), got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m3-register",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Register two edges",
+    "prompt": "Write `register(a, b)`. Each row contains a single stripe of ones. All other entries are zero. Count columns from 0.\n\n1. Find the shift that moves the first 1 in `a` onto the first 1 in `b`. Moving left gives a negative shift.\n2. Apply that shift to the last 1 in `a`. How many columns away is it from the last 1 in `b`?\n3. Return `(shift, distance)`. The distance must be zero or positive.",
+    "hints": [
+      "Mark the first and last bright columns in each row. A single 1 serves as both ends.",
+      "To find the last 1, scan the row and remember each bright index you reach."
+    ],
+    "explanation": "If the stripe starts at column 1 and ends at 3, a shift of 2 predicts an end at 5. An actual end at 4 leaves a distance of 1.",
+    "language": "python",
+    "starter_code": "def register(a, b):\n    first_a = a.index(1)\n    first_b = b.index(1)\n    # Find the shift, then check the last bright columns.\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = register([0,1,1,0],[0,0,1,1])\nassert got == (1,0), \"register([0,1,1,0],[0,0,1,1]) expected (1,0), got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = register([1],[1])\nassert got == (0,0), \"register([1],[1]) expected (0,0), got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = register([0,1,0],[1,1,1])\nassert got == (-1,2), \"register([0,1,0],[1,1,1]) expected (-1,2), got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m3-check-field",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Steady field",
+    "prompt": "The camera turns during a game. Which pair would help you line up two photos of the field?",
+    "hints": [
+      "Which features are painted?",
+      "Consider movement relative to the turf."
+    ],
+    "explanation": "Line crossings stay fixed on the pitch. Moving players bias the alignment.",
+    "options": [
+      { "id": "a", "text": "Two running teammates", "explanation": "Players move independently." },
+      { "id": "b", "text": "Two field line crossings", "explanation": "The paint stays fixed." },
+      { "id": "c", "text": "A ball and a goalpost", "explanation": "The ball may travel." }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "m3-check-project",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Project a post",
+    "prompt": "What does this Python program print?",
+    "hints": [
+      "Find the offset from centre.",
+      "Python division returns a float."
+    ],
+    "explanation": "Six pixels added to eight give 14.0. Leaving out the centre gives only the offset.",
+    "language": "python",
+    "code": "f, x, z, centre = 12, 3, 6, 8\nprint(centre + f*x/z)",
+    "expected_output": "14.0"
+  },
+  {
+    "id": "m3-check-player",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Player residual",
+    "prompt": "The field shifts by `pan` pixels and a player shifts by `shift` pixels. Which arithmetic operator removes the shared field motion before the code checks the size of the remaining movement?",
+    "hints": [
+      "Try equal shifts.",
+      "A stationary player has zero residual."
+    ],
+    "explanation": "Subtraction removes the shared motion. Addition doubles it for a stationary player.",
+    "template": "moving = abs(shift {{term}} pan) > 2",
+    "blanks": [
+      { "id": "term", "accepted": [ "-" ], "case_sensitive": true, "explanation": "Subtraction removes the shared motion. Addition doubles it for a stationary player." }
+    ]
+  },
+  {
+    "id": "m3-check-sequence",
+    "type": "ordering",
+    "version": 1,
+    "title": "Separate the players",
+    "prompt": "Put the steps in order to find how players move relative to the field as the camera turns.",
+    "hints": [
+      "What do you need to find in both photos first?",
+      "Before grouping the players, account for the shift shared by the field marks."
+    ],
+    "explanation": "Field tracks supply the pan estimate. Grouping raw shifts would confuse a camera pan with running.",
+    "items": [
+      { "id": "d", "text": "Group players by the resulting residuals" },
+      { "id": "c", "text": "Subtract that estimate from each player shift" },
+      { "id": "a", "text": "Match field marks and players across frames" },
+      { "id": "b", "text": "Estimate pan from the matched field marks" }
+    ],
+    "correct_order": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  {
+    "id": "m3-check-pose",
+    "type": "debugging",
+    "version": 1,
+    "title": "Back to the stadium",
+    "prompt": "Fix `restore(current, pan)`. A goalpost now appears at column `current`. Its image shifted by `pan` pixels, positive for right and negative for left. Return its original column. The code currently applies the shift twice.",
+    "hints": [
+      "Start with a forward example.",
+      "Invert the operation that produced current."
+    ],
+    "explanation": "Subtracting the signed pan restores the start. Adding it applies the camera move twice.",
+    "language": "python",
+    "starter_code": "def restore(current, pan):\n    return current+pan\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = restore(12,3)\nassert got == 9, \"restore(12,3) expected 9, got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = restore(0,0)\nassert got == 0, \"restore(0,0) expected 0, got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = restore(5,-3)\nassert got == 8, \"restore(5,-3) expected 8, got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m3-check-fit",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Fit the pitch",
+    "prompt": "Write `scores(pairs, shifts)`. Each pair gives a field mark's (old, new) columns.\n\nFor each proposed shift, predict the new column of each mark. Square each prediction error and add the squares to get one score. With no marks the score is 0. Return the list of scores in the same order as `shifts`.",
+    "hints": [
+      "How many scores should you return for three proposed shifts?",
+      "Start a fresh total for each shift. Within that loop, compare each prediction with its measured column."
+    ],
+    "explanation": "Errors of -1 and 1 give a score of 1 + 1 = 2. Adding before squaring would hide both errors.",
+    "language": "python",
+    "starter_code": "def scores(pairs, shifts):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = scores([(1,3),(5,8)],[2,0])\nassert got == [1,13], \"scores([(1,3),(5,8)],[2,0]) expected [1,13], got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = scores([],[4])\nassert got == [0], \"scores([],[4]) expected [0], got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = scores([(1,0),(1,2)],[0])\nassert got == [2], \"scores([(1,0),(1,2)],[0]) expected [2], got \" + repr(got)\n"
+      }
+    ]
+  },
+  {
+    "id": "m3-check-runner",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Runners after a pan",
+    "prompt": "Write `runners(tracks, pan)`. Each track gives a player's (old, new) columns. The field shifts by `pan` pixels. Count how many players moved left, stayed still or moved right relative to the field. Return the three counts as `(left, still, right)`. Start all counts at zero.",
+    "hints": [
+      "What would a stationary player do?",
+      "Compare the observed shift with pan."
+    ],
+    "explanation": "A player shifting right by 1 while the field shifts right by 2 has a residual of -1. Count that player as moving left relative to the field.",
+    "language": "python",
+    "starter_code": "def runners(tracks, pan):\n    return None\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Typical reading",
+        "expected": { "exit_code": 0 },
+        "check": "got = runners([(2,3),(3,5),(1,5)],2)\nassert got == (1,1,1), \"runners([(2,3),(3,5),(1,5)],2) expected (1,1,1), got \" + repr(got)\n"
+      },
+      {
+        "id": "t2",
+        "name": "Boundary case",
+        "expected": { "exit_code": 0 },
+        "check": "got = runners([],0)\nassert got == (0,0,0), \"runners([],0) expected (0,0,0), got \" + repr(got)\n"
+      },
+      {
+        "id": "t3",
+        "name": "Common mix-up",
+        "expected": { "exit_code": 0 },
+        "check": "got = runners([(4,3),(5,4)],-2)\nassert got == (0,0,2), \"runners([(4,3),(5,4)],-2) expected (0,0,2), got \" + repr(got)\n"
+      }
+    ]
+  }
+]

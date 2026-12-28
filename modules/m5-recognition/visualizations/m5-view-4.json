@@ -1,0 +1,7 @@
+{
+  "description": "Switch the reflected background from dark to bright.",
+  "versions": [
+    { "id": "v0", "label": "Closed door", "output": "Panel = 30 + (20 / 2) = 40", "note": "Background 20 contributes 10. The panel reads 40." },
+    { "id": "v1", "label": "Open door", "output": "Panel = 30 + (100 / 2) = 80", "note": "Background 100 contributes 50. The panel reads 80." }
+  ]
+}

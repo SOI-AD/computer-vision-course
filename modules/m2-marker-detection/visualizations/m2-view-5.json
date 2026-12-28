@@ -1,0 +1,9 @@
+{
+  "description": "Select a tolerance and check the proposed union.",
+  "layout": "cards",
+  "parts": [
+    { "id": "v0", "label": "Tolerance 2", "detail": "The first pair must split. Its spread is three." },
+    { "id": "v1", "label": "Tolerance 5", "detail": "Both pairs pass individually. Their union fails." },
+    { "id": "v2", "label": "Tolerance 11", "detail": "The full block passes at equality." }
+  ]
+}

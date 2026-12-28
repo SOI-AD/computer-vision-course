@@ -1,0 +1,10 @@
+{
+  "description": "Trace this supplied OpenCV operation without installing anything.",
+  "language": "python",
+  "code": "import cv2\nlevel, mask = cv2.threshold(image, 48, 1, cv2.THRESH_BINARY)\nprint(mask.tolist())",
+  "steps": [
+    { "lines": [ 1 ], "caption": "The image is supplied as an unsigned eight-bit array." },
+    { "lines": [ 2 ], "caption": "The returned level is 48. The high label is 1." },
+    { "lines": [ 3 ], "caption": "The nested list is [[0, 0, 1]]." }
+  ]
+}
